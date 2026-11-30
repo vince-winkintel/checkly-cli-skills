@@ -8,6 +8,7 @@ Historical notes consolidated from skill docs:
   - Reviewed all five commits and 30 changed source leaves from 10.4.0 against official source 0d8b571a18ee1ef2a35b6ac991349ab2abdb4384; supplied evidence verifies all 1823 Git blobs.
   - Documented visible core validate, project-code execution and authenticated read-API boundaries, spinner/diagnostic order, managed alert integration entitlement refusal, Slack connection versus entitlement, exemptions and API-not-reported behavior. Channel removals and plan changes require explicit approval; no gate bypass or automatic purchase.
   - Documented GitHub reporter empty Link cells for run errors and missing Filename placeholders. Assessed help/parser/minimatch/indent-string, TypeScript ESLint, pnpm and lockfile updates plus write-back type-only adaptations; no new operator workflow or compatibility-floor change is warranted.
+  - Review-candidate clarification: preserved standalone checks/import approval and entitlement guidance, included deploy without planning and normal import preview in validation refusal, corrected unsupported validate/import examples and discovery triggers, and made runtime-dependency flag scope and reporter/diagnostic compatibility minima explicit.
   - Source-backed summaries only: no new binary or exact help capture. Preserved historical provenance, compatibility minima and frontmatter schema. Offline static verification only; runtime scripts and inherited publication/security concerns remain outside this refresh.
 
 - checkly-cli v10.3.0-v10.4.0

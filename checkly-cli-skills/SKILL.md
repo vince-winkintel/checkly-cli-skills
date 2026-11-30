@@ -109,7 +109,7 @@ This skill routes to specialized sub-skills by Checkly domain:
 
 **Getting Started:**
 - `checkly-auth` - Authentication setup and login
-- `checkly-config` - Configuration files (checkly.config.ts), project validation and alert integration entitlements
+- `checkly-config` - Configuration files (checkly.config.ts), project setup, project validation and alert integration entitlements
 - `checkly-members` - Account member and pending-invite listing, role updates, and removals
 - `checkly-usage` - Account plans, contract/self-service usage and projections, grouped series, and authorized spending-cap changes
 
@@ -228,7 +228,7 @@ npx checkly deploy
 
 ```bash
 # Preview generated code without creating a plan
-npx checkly import --preview
+npx checkly import plan --preview
 
 # Create the plan and generated code
 npx checkly import plan

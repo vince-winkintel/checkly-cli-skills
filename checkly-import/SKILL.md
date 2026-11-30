@@ -25,7 +25,7 @@ Do not deploy generated import code before applying its plan: that can create du
 
 ```bash
 # Inspect generated code without creating a plan
-npx checkly import --preview
+npx checkly import plan --preview
 
 # Create a real import plan and write generated files under __checks__
 npx checkly import plan
@@ -34,7 +34,7 @@ npx checkly import plan
 npx checkly import plan --root src/__checks__
 ```
 
-Both `npx checkly import` and `npx checkly import plan` expose the plan command surface. By default, all importable resources are considered; pass only documented resource selectors when narrowing the import.
+Use the explicit `npx checkly import plan` subcommand; bare `import` is not a plan alias. By default, all importable resources are considered; pass only documented resource selectors when narrowing the import.
 
 ### 2. Review generated code before linking anything
 
@@ -106,7 +106,6 @@ The added `--plan-id` is deliberate: it guarantees that the approved execution t
 ### Create or preview a plan
 
 ```bash
-npx checkly import [RESOURCE...]
 npx checkly import plan [RESOURCE...]
 ```
 
@@ -166,6 +165,12 @@ npx checkly import cancel --all --dry-run
 `--all` and `--plan-id` are mutually exclusive. `--all` intentionally re-resolves the set of uncommitted plans at execution time, so repeat the dry run and review if the set may have changed.
 
 ## Failure handling
+
+### Alert integration validation refuses the existing project
+
+With CLI **10.5.0+**, normal `import plan` execution (including `--preview`) validates the existing local project before generating import code. A managed alert channel whose account integration reports `entitled: false` blocks this path with `Integration not included in your plan`; this is not validation of every remote channel selected for import. Slack app connection and plan entitlement are separate checks. Missing integration/entitlement data is not proof of deliverability. Confirm the intended account and reported entitlement; never bypass validation by changing channel type or reference style. Obtain explicit approval before removing channels or changing plans, never automatically upgrade or pay, and review any subsequent deployment plan for alert deletions and coverage changes.
+
+[Immutable import validation source](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/commands/import/plan.ts) and [entitlement source](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/constructs/alert-channel.ts).
 
 ### Explicit plan ID is missing
 

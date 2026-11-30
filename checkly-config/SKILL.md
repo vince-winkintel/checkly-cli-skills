@@ -1,6 +1,6 @@
 ---
 name: checkly-config
-description: Configure Checkly CLI projects with checkly.config.ts including project settings, check defaults, file discovery patterns, runtime configuration, and Playwright integration. Use when setting up new projects, configuring check discovery, setting global defaults, or troubleshooting project structure. Triggers on checkly.config, configuration, project setup, check discovery, defaults.
+description: Configure Checkly CLI projects with checkly.config.ts including project settings, check defaults, file discovery patterns, runtime configuration, and Playwright integration. Use when setting up new projects, configuring check discovery, setting global defaults, validating projects, diagnosing alert integration entitlement refusals, or troubleshooting project structure. Triggers on checkly.config, configuration, project setup, check discovery, defaults, checkly validate, project validation, alert entitlements, Integration not included in your plan.
 ---
 
 # checkly config
@@ -580,7 +580,7 @@ Enable auto-discovery for Playwright specs:
 
 3. Test:
    ```bash
-   npx checkly validate --verbose
+   npx checkly validate
    ```
 
 ### "Cannot find module 'checkly'"
