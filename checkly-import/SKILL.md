@@ -34,7 +34,7 @@ npx checkly import plan
 npx checkly import plan --root src/__checks__
 ```
 
-Use the explicit `npx checkly import plan` subcommand; bare `import` is not a plan alias. By default, all importable resources are considered; pass only documented resource selectors when narrowing the import.
+Prefer the explicit `npx checkly import plan` subcommand; bare `npx checkly import` is a hidden alias for it and follows the same command path, including project validation. By default, all importable resources are considered; pass only documented resource selectors when narrowing the import. [Immutable alias registration](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/commands/import/plan.ts#L138-L140).
 
 ### 2. Review generated code before linking anything
 
@@ -168,7 +168,7 @@ npx checkly import cancel --all --dry-run
 
 ### Alert integration validation refuses the existing project
 
-With CLI **10.5.0+**, normal `import plan` execution (including `--preview`) validates the existing local project before generating import code. A managed alert channel whose account integration reports `entitled: false` blocks this path with `Integration not included in your plan`; this is not validation of every remote channel selected for import. Slack app connection and plan entitlement are separate checks. Missing integration/entitlement data is not proof of deliverability. Confirm the intended account and reported entitlement; never bypass validation by changing channel type or reference style. Obtain explicit approval before removing channels or changing plans, never automatically upgrade or pay, and review any subsequent deployment plan for alert deletions and coverage changes.
+With CLI **10.5.0+**, normal `import plan` execution (including `--preview`) validates the existing local project before generating import code. The hidden `import` alias, including `npx checkly import --preview`, follows the same validation path. A managed alert channel whose account integration reports `entitled: false` blocks this path with `Integration not included in your plan`; this is not validation of every remote channel selected for import. Slack app connection and plan entitlement are separate checks. Missing integration/entitlement data is not proof of deliverability. Confirm the intended account and reported entitlement; never bypass validation by changing channel type or reference style. Obtain explicit approval before removing channels or changing plans, never automatically upgrade or pay, and review any subsequent deployment plan for alert deletions and coverage changes.
 
 [Immutable import validation source](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/commands/import/plan.ts) and [entitlement source](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/constructs/alert-channel.ts).
 
