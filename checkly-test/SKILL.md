@@ -257,6 +257,10 @@ API_KEY=test-key-123
 
 The `github` and `json` file reporters send completed-check counters and retried-attempt progress to stderr, not into the report files. With `list`, `dot` or `ci`, that console reporter supplies progress; with `github,json`, only the first file reporter supplies it. They do not duplicate the startup `Running N checks` line. Stdout summaries and report formats are unchanged.
 
+### Playwright runtime refusal and output
+
+With CLI **10.6.0+**, Playwright Node versions/ranges are sent to Checkly after whitespace/leading-`v` normalization, without local major remapping. Invalid/unsupported requests can fail `test` and `pw-test` with the server message before normal results exist; fix the intended engine source with approval rather than assuming an empty/missing report means success. Deploy/preview Node request lines are stdout output from deploy, not a new test reporter field or artifact. Existing JSON/GitHub file destinations and stderr progress rules still apply. [Immutable engine source](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/constructs/playwright-check.ts).
+
 ### List reporter (default outside CI and agent mode)
 
 ```bash

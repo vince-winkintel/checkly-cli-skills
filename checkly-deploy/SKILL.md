@@ -34,13 +34,23 @@ Planning is on by default. Unchanged resources are not written. If the account c
 
 The first planned deploy, including the first after `--no-plan`, writes existing resources once to establish a baseline. Identical resources show `=` and count under “to set a baseline”; changed resources show `~`. Payload changes can also produce updates with the note `payload format changed (CLI upgrade)`. Review resets carefully.
 
-A plan with nothing to apply exits 0 without confirmation, including in CI/agent mode without `--force`. It prints `No changes.` and ends with `Project "<name>" is up to date.` It still records deployment state and renews the comparison baseline. Explicit scheduling with scope `all` can run unchanged checks subject to frequency/threshold filters.
+A plan with nothing to apply exits 0 without confirmation, including in CI/agent mode without `--force`. It prints `No changes.` and `Project "<name>" is up to date.` In CLI 10.6.0+, Node request lines can follow that result. It still records deployment state and renews the comparison baseline. Explicit scheduling with scope `all` can run unchanged checks subject to frequency/threshold filters.
 
 ## Confirmation and output
 
-In a terminal, the plan and `Apply these changes?` prompt go to stderr. In CI or agent mode, a deploy that needs approval returns exit **3** with `status: "confirmation_required"`, planned changes and a `confirmCommand` pinned to the plan token when available. Present the changes and run that command verbatim after authorization. Exit **2** means invalid flags or arguments; **1** means failure. Do not treat exit 3 as success or retry it blindly with `--force`.
+For an ordinary interactive deploy, the plan and `Apply these changes?` prompt go to stderr; explicit human-readable `--preview` output goes to stdout. In CI or agent mode, a deploy that needs approval returns exit **3** with `status: "confirmation_required"`, planned changes and a `confirmCommand` pinned to the plan token when available. Present the changes and run that command verbatim after authorization. Exit **2** means invalid flags or arguments; **1** means failure. Do not treat exit 3 as success or retry it blindly with `--force`.
 
 `--force` skips confirmation; it does not disable planning or bypass a supplied plan token. Use it for already authorized automation. Final results go to stdout; progress, warnings, hints, errors and interactive plans/prompts go to stderr. `--dry-run` emits a JSON envelope on stdout: `status: "dry_run"`, `changes`, `confirmCommand`, and (when planned) `preview: { planToken, diff }`. An unplanned fallback has no `preview` object. `--preview` emits a human-readable plan and a command to apply the token later.
+
+## Node.js requests and validation refusal
+
+With CLI **10.6.0+**, Playwright Node requests retain their version/range (trimmed, one leading `v` removed) and are resolved by Checkly, with no local major remapping. Unsupported majors, unavailable exact releases and invalid values can now refuse deployment, preview or test. Review the named check and source and obtain approval for the intended runtime change.
+
+Successful deployment and human-readable `--preview` append Node request/source/release lines to stdout, deduplicated by those three values. `resolvedEngineVersion` comes from check diff entries; if absent/null, output names only request and source. These lines are not stderr diagnostics or test reporter output. `--dry-run` and confirmation-required JSON envelopes have no appended lines. Do not parse ordinary deploy stdout as one JSON document. An HTTP 400 preview `ValidationError` prints Checkly's refusal on stderr and exits 1 immediately; it does not warn and fall back to a dry run. Other unavailable-planning fallbacks retain their existing limits.
+
+Rootly write-back maps name/URL/payload under existing secret safeguards; headers derived from `secret` and fixed method/type are refused. Maintenance write-back groups interval, unit, cron and repeat end; cron edits are supported, but unsets or unsafe values skip the group, including interval-to-cron switches requiring removals. Merge skips manually, review the resulting code and get approval before deploying.
+
+Source-backed summary (no binary capture): [deploy](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/commands/deploy.ts), [Node output](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/services/deploy-diff/node-versions.ts), [write-back](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/services/write-back/plan.ts).
 
 ## Options
 
@@ -89,7 +99,7 @@ The following properties have explicit omission resets. Dashboard resets apply o
 | Alert channels | `sendRecovery: true`, `sendFailure: true`, `sendDegraded: false`, `sslExpiry: false`, `sslExpiryThreshold: 30`. |
 | `PrivateLocation` | No `proxyUrl`. |
 | `Dashboard` | Only the text properties are cleared: `logo` and `header` to `''`; `customUrl`, `customDomain`, `favicon`, `link`, `description` to `null`. All other omitted Dashboard properties preserve stored values (web edits included): tags, layout, refresh/pagination, display/privacy booleans and custom CSS. Set intended values explicitly. [Immutable synthesis and bundle sources](https://github.com/checkly/checkly-cli/tree/34833c407768368d6ce64c759a979aec029b732f/packages/cli/src/constructs). |
-| `MaintenanceWindow` | `timezone: 'UTC'`, no `repeatEndsAt`; changing timezone while active fails until it ends. |
+| `MaintenanceWindow` | `timezone: 'UTC'`, no `repeatEndsAt` or (CLI 10.6.0+) `repeatCron`; changing timezone while active fails until it ends. |
 
 Removing `group` from a `PlaywrightCheck` also removes the deployed group membership. See `checkly-constructs` for removed-property migration and `shouldFail` restrictions.
 

@@ -1,8 +1,14 @@
-1.0.24
+1.0.25
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
+
+- checkly-cli v10.6.0
+  - Reviewed all four release items and 51 changed Git leaves (48 compare entries including three renames) against official source c54a1f87902bafe6800e03be82214d6e7bc6acc8; supplied verification covers all 1833 blobs.
+  - Documented Rootly construction, custom payload migration, secret-safe import/codegen, entitlement refusal and write-back limits; added maintenance cron validation, occurrence/timezone requirements, omission resets and grouped write-back refusal.
+  - Reconciled Node detection priority and raw version/range forwarding, server resolution/refusal, explicit engines, deploy stdout lines and preview HTTP 400 failure. Preserved reporter contracts, compatibility minima and historical provenance; no binary/help capture claim.
+  - Assessed dependency/tooling/CI and fixture changes; no new operator workflow or host compatibility-floor change. Documentation-only candidate; offline checks and limits are recorded externally. No installation, service operation or publication/security clearance.
 
 - checkly-cli v10.5.0
   - Reviewed all five commits and 30 changed source leaves from 10.4.0 against official source 0d8b571a18ee1ef2a35b6ac991349ab2abdb4384; supplied evidence verifies all 1823 Git blobs.

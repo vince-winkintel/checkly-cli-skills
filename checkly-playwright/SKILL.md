@@ -86,13 +86,13 @@ export default defineConfig({
 
 ### Runtime engine auto-detection
 
-When an explicit `engine` is omitted from a `PlaywrightCheck`, the CLI resolves Node and Bun candidates separately. It reads `.node-version`, `.nvmrc`, `.tool-versions`, `.bun-version`, and `package.json` `engines` only from the project root (`Session.basePath`); member-level copies beside a nested Checkly config are ignored. Only Volta lookup starts at the package containing the Checkly config. A Node candidate always wins over a Bun candidate, so `.bun-version` or `engines.bun` selects Bun only when no Node source resolves. Among Node sources, `.node-version`, `.nvmrc`, and the `nodejs` entry in `.tool-versions` override Volta, which overrides `engines.node`.
-
-For Volta, the CLI walks from the config package toward the project root and stops at the nearest `package.json` with a `volta` object, even if that object and its `volta.extends` chain provide no `node` pin; a member-level block that only pins a package manager therefore hides a root Volta Node pin. A valid semver range in `volta.node` or `engines.node` resolves to its minimum major (`>=22` selects Node 22). Non-semver values fall through, as do `.nvmrc` aliases `lts/*`, `lts`, `node`, `stable`, and `latest`. Volta does not select Bun. For an explicit override, import `Engine` from `checkly/constructs` and set `engine: Engine.node(...)` or `Engine.bun(...)` when repository metadata is ambiguous or the Checkly runtime must intentionally differ from local tooling.
+CLI **10.6.0+** sends Node versions/ranges to Checkly after trimming whitespace and removing one leading `v`; unsupported or invalid requests can fail instead of being remapped. Detection priority is `devEngines.runtime`, `engines.runtime`, `.node-version`, `.nvmrc`, `.tool-versions`, Volta, then `engines.node`. Node takes precedence over Bun. Read [Node.js requests](references/node-versions.md) for root-versus-package lookup, aliases, explicit engines, server resolution, deploy output and refusal diagnosis. Do not rely on earlier fixed patch or minimum-major mappings.
 
 ### Bun engines and grouping
 
-Use `Engine.bun('1.4')` to select Bun 1.4, or `Engine.bun('1')` for the latest available Bun 1.x. An auto-detected Bun 1.4.x pin resolves to 1.4; a pin of 1.5 or later currently resolves to 1.4 with a notice. The host CLI still requires Node.js 22.13.0 or later.
+When no Node source yields a request, Bun auto-detection tries the first `bun` entry in the project/workspace root's `.tool-versions`, then `.bun-version`, then `package.json` `engines.bun`. The package range is reduced to its minimum major.minor; file pins use major.minor. Volta does not select Bun. A detected Node request takes precedence even if Checkly will refuse it.
+
+Use `Engine.bun('1.4')` to select Bun 1.4, or `Engine.bun('1')` for the latest available Bun 1.x. An auto-detected Bun 1.4.x pin resolves to 1.4; a pin of 1.5 or later within Bun 1.x resolves to 1.4 with a notice; Bun 2.x is refused. The host CLI still requires Node.js 22.13.0 or later.
 
 Assign suites with `group: myGroup` on `PlaywrightCheck` or a `playwrightChecks` entry. Use a config-declared `CheckGroupV2` or `CheckGroupV2.fromId()` for an existing group. Removing the group property also removes the deployed association. See `checkly-constructs` for migration warnings.
 

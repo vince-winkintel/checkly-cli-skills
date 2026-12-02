@@ -62,6 +62,10 @@ File reporters (`github`, `json`) send progress to stderr. Only the first suppli
 
 With no explicit reporter, CI and agents use `ci`, other runs use `list`. Results go to stdout, diagnostics to stderr. Timed-out checks produce `Timed out` in JSON / `T` in dot output and exit 1. `--max-failures` on test/trigger reports unfinished checks separately; see `checkly-test`.
 
+### Playwright runtime refusal and output
+
+With CLI **10.6.0+**, Playwright Node versions/ranges are sent to Checkly after whitespace/leading-`v` normalization, without local major remapping. Invalid/unsupported requests can fail `test` and `pw-test` with the server message before normal results exist; fix the intended engine source with approval rather than assuming an empty/missing report means success. Deploy/preview Node request lines are stdout output from deploy, not a new test reporter field or artifact. Existing JSON/GitHub file destinations and stderr progress rules still apply. [Immutable engine source](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/constructs/playwright-check.ts).
+
 ### List reporter (default outside CI and agent mode)
 
 ```bash

@@ -15,6 +15,8 @@ Immutable source: [Checkly CLI commit 2b32bb6e0dd4377ca901f3091dd7a7710bcb0b13](
 | `rca run` reports disabled Rocky AI with account-settings guidance, exit 1 and JSON `code: "ERR_ROCKY_AI_DISABLED"`. The code identifies that API condition, not every 403. | `commands/rca/run.ts`, `rest/errors.ts`, `commands/__tests__/rca-run.spec.ts` |
 | `test`, `pw-test` and `trigger` result-stream connection failures include a readable explanation and underlying error details, including aggregate per-address failures. | `services/socket-client.ts`, `services/abstract-check-runner.ts`, `services/__tests__/socket-client.spec.ts` |
 
+CLI **10.6.0+** adds `RootlyAlertChannel` and maintenance `repeatCron`; route their configuration and secret/schedule approval to constructs, and import preservation to import. Playwright Node requests are no longer remapped: server refusal can stop deploy/preview/test/pw-test. Deploy/preview Node request lines go to stdout; machine-readable dry-run/confirmation envelopes do not append them, and preview HTTP 400 errors stop with exit 1. [Immutable deploy source](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/commands/deploy.ts).
+
 ## Crash reporting boundaries
 
 Set `CHECKLY_NO_ERROR_REPORTING=1` or `DO_NOT_TRACK=1` before invocation to disable reporting. A configured release sends at most one detected CLI bug per run. The classifier selects `TypeError`, `ReferenceError` and `RangeError` originating in CLI-owned code, including wrapped causes; it excludes ordinary user/API/network errors, user check code and dependencies. This is a classification rule, not a promise that all possible CLI bugs are reported.
