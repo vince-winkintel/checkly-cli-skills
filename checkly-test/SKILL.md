@@ -431,6 +431,8 @@ checks: {
 
 *Test runs count towards your account's test run limit but are not billed separately.
 
+With CLI **10.6.0+**, Playwright Node versions/ranges are sent to Checkly after whitespace/leading-`v` normalization, without local major remapping. Invalid/unsupported requests can fail `test` and `pw-test` with the server message before normal results exist; fix the intended engine source with approval rather than assuming an empty/missing report means success. Deploy/preview Node request lines are stdout output from deploy, not a new test reporter field or artifact. Existing JSON/GitHub file destinations and stderr progress rules still apply. [Immutable engine source](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/constructs/playwright-check.ts).
+
 ## Related Skills
 
 - See `checkly-deploy` for deploying checks after testing
