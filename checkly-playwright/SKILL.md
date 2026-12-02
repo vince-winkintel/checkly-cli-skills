@@ -90,6 +90,8 @@ CLI **10.6.0+** sends Node versions/ranges to Checkly after trimming whitespace 
 
 ### Bun engines and grouping
 
+When no Node source yields a request, Bun auto-detection tries the first `bun` entry in the project/workspace root's `.tool-versions`, then `.bun-version`, then `package.json` `engines.bun`. The package range is reduced to its minimum major.minor; file pins use major.minor. Volta does not select Bun. A detected Node request takes precedence even if Checkly will refuse it.
+
 Use `Engine.bun('1.4')` to select Bun 1.4, or `Engine.bun('1')` for the latest available Bun 1.x. An auto-detected Bun 1.4.x pin resolves to 1.4; a pin of 1.5 or later within Bun 1.x resolves to 1.4 with a notice; Bun 2.x is refused. The host CLI still requires Node.js 22.13.0 or later.
 
 Assign suites with `group: myGroup` on `PlaywrightCheck` or a `playwrightChecks` entry. Use a config-declared `CheckGroupV2` or `CheckGroupV2.fromId()` for an existing group. Removing the group property also removes the deployed association. See `checkly-constructs` for migration warnings.
