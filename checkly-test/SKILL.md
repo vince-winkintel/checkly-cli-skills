@@ -7,6 +7,9 @@ description: Test Checkly checks locally using npx checkly test command, includi
 
 Test Checkly checks locally with `npx checkly test`.
 
+
+CLI **10.7.0+** rejects `undefined`/`null` required channel values as not set and empty/whitespace-only strings as invalid, without reporting their values. This covers incident.io/Opsgenie/Telegram `apiKey`, PagerDuty `serviceKey`, Rootly `secret`, and Slack/webhook `url` (including inherited Rootly, incident.io and Teams URLs). Deploy/preview and `validate` check them; `test`, `pw-test` and normal `import plan` skip only this new presence check before config loads. Entitlement and Slack connection checks still apply, as do user-written module-load guards. TypeScript `!` is not a runtime guard. Supply approved values where deployment runs; never print secrets to diagnose this error. [Immutable predicate](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/alert-channel.ts), [command scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/import/plan.ts), [test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
+
 ## Quick start
 
 ```bash

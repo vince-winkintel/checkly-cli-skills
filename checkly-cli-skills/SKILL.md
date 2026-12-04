@@ -58,6 +58,8 @@ A global CLI, `pnpm dlx checkly`, or version-qualified `npx checkly` delegates t
 `init` can initialize an empty directory in CI/agent mode, including creating package.json. Agent output uses `status: "success"` or `status: "error"` with `message`; failures exit 1. `api` preserves binary bytes and JSON string/null responses; `--jq` requires JSON.
 
 
+For CLI **10.7.0+** missing alert secret/API key/webhook URL diagnostics, use `checkly-constructs` or `checkly-config`; for external private-location slug generation, nullable resources, formatting, drift diffs and Playwright construct exports, use `checkly-import`. Test/import secret-check exemptions preserve entitlement checks.
+
 For Rootly alert channels or maintenance cron schedules (`repeatCron`), use `checkly-constructs`; for Playwright Node version/range detection or refusal, use `checkly-playwright`; for deploy Node output and preview validation failures, use `checkly-deploy`. These contracts describe CLI **10.6.0+**; earlier compatibility minima below remain unchanged.
 
 `validate` is listed as a core command in CLI **10.5.0+**. Route project validation and alert integration refusal to `checkly-config`. `npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.

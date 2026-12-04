@@ -15,6 +15,10 @@ CLI **10.5.0+** refuses managed alert channels with `Integration not included in
 
 [Immutable entitlement source](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/constructs/alert-channel.ts), [webhook mapping](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/constructs/webhook-alert-channel.ts), and [Slack checks](https://github.com/checkly/checkly-cli/blob/0d8b571a18ee1ef2a35b6ac991349ab2abdb4384/packages/cli/src/constructs/slack-app-alert-channel.ts).
 
+## Required channel values
+
+CLI **10.7.0+** reports unset, null, empty or whitespace-only alert credentials and webhook URLs before deploy. Read [per-channel properties and command scope](references/alert-channel-values.md); test/import secret-check exemptions do not disable entitlement checks.
+
 ## Rootly alert channels
 
 Use `RootlyAlertChannel` in CLI **10.6.0+** for a Rootly target URL and alert-source secret, with optional custom `payload`. Read [Rootly configuration and migration](references/rootly.md) before creating, importing or migrating a channel; it covers secret-safe examples, logical-ID preservation, entitlement refusal and write-back limits.
