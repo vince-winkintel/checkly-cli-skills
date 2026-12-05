@@ -99,7 +99,7 @@ When no Node source yields a request, Bun auto-detection tries the first `bun` e
 
 Use `Engine.bun('1.4')` to select Bun 1.4, or `Engine.bun('1')` for the latest available Bun 1.x. An auto-detected Bun 1.4.x pin resolves to 1.4; a pin of 1.5 or later within Bun 1.x resolves to 1.4 with a notice; Bun 2.x is refused. The host CLI still requires Node.js 22.13.0 or later.
 
-Assign suites with `group: myGroup` on `PlaywrightCheck` or a `playwrightChecks` entry. Use a config-declared `CheckGroupV2` or `CheckGroupV2.fromId()` for an existing group. Removing the group property also removes the deployed association. See `checkly-constructs` for migration warnings.
+Assign suites with `group: myGroup` on `PlaywrightCheck` or a `playwrightChecks` entry. Use a config-declared `CheckGroupV2` or `CheckGroupV2.fromId()` for an existing group. Removing the group property also removes the deployed association. See `checkly-constructs` for migration warnings. For a grouped `PlaywrightCheck` selected by `checkly test`, use CLI **10.7.1+** for correct existing-group run payloads. Ordinary `pw-test` creates an ad hoc suite without a group, although it shares the test runner. See `checkly-test` for the [scope and null-versus-undefined contract](../checkly-test/references/group-references.md).
 
 `npx checkly pw-test` exits 1 when no checks match. Its `--timeout` starts when a check actually runs (with an additional 900-second wait limit for one that never starts); see `checkly-test` for result statuses and reporting.
 

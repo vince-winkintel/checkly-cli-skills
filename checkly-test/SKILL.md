@@ -43,6 +43,10 @@ npx checkly test-sessions get <session-id> --error-group <error-group-id> --full
 
 The CLI dispatches test sessions through Checkly's asynchronous scheduling API and watches scheduling before collecting results. Scheduling failures now fail fast with the server error instead of waiting for the per-check timeout. With `--detach`, the CLI confirms scheduling reached a terminal state before exiting, so dispatch failures still return non-zero.
 
+## Tests referencing existing groups
+
+For `group: CheckGroupV2.fromId(123)`, use CLI **10.7.1+** if scheduling fails because the group has no name. The run job must preserve `group: null` for the existing reference; an absent group stays `undefined`, and a declared group remains an object with content hashes stripped. Keep the authored reference and check the effective project CLI version instead of replacing or deploying the group. See [group payloads and command scope](references/group-references.md), including Playwright suites, the ad hoc `pw-test` path and separate triggered-run APIs.
+
 ## Empty selections, timeouts and early stopping
 
 `test` exits 1 if no checks match a file filter, `--grep` or `--tags`. Use `--list` to inspect the selection (exit 0), or `--no-fail-on-no-matching` only when an empty selection is intentional. `pw-test` also exits 1 for no checks; it has no matching opt-out flag. A passing empty selection must not stand in for a test gate.

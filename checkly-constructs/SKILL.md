@@ -229,6 +229,8 @@ The explicit single retry above replaces the removed enabled retry toggle. For i
 
 `shouldFail` is accepted only by `ApiCheck`, `UrlMonitor` and `TcpMonitor`. Remove it from all other types, even when false. The project-wide default applies only to those three types; previously inherited true becomes false on unsupported types. Removed properties fail validation even in plain JavaScript or through a cast. Removed imports/methods fail at use time.
 
+For checks authored with `group: CheckGroupV2.fromId(123)`, CLI **10.7.1+** preserves the existing-group reference during test scheduling. Run-payload `group: null` is not an instruction to set the construct property to null or clear deployed membership. See `checkly-test` for missing-name failures and `checkly-groups` for reference authoring.
+
 ## Maintenance windows
 
 ```typescript

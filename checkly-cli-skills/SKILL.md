@@ -64,6 +64,8 @@ For Rootly alert channels or maintenance cron schedules (`repeatCron`), use `che
 
 `validate` is listed as a core command in CLI **10.5.0+**. Route project validation and alert integration refusal to `checkly-config`. `npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
 
+For existing-group test scheduling failures (missing group name with `CheckGroupV2.fromId()`), route to `checkly-test` and `checkly-groups`. CLI **10.7.1+** preserves null group references in test payloads; this does not change deploy ownership or triggered-run APIs.
+
 ## Choose CLI or MCP first
 
 This skill pack drives `npx checkly` in a shell. Use the CLI for authoring, testing, importing, and deploying Monitoring as Code. Checkly MCP covers only a subset of live-account work: check status/results, test sessions, root-cause analysis, triggering deployed checks, and incidents.

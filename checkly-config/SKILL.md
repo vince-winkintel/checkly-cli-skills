@@ -616,6 +616,10 @@ npm install --save-dev checkly
    npx checkly test --verbose
    ```
 
+## Existing-group test scheduling
+
+Use `group: CheckGroupV2.fromId(123)` for an existing group, including a `playwrightChecks` entry. A missing group-name error while scheduling tests can be a run-payload problem rather than a missing config name: CLI **10.7.1+** preserves the reference's null group definition. Verify the effective project CLI version and retain intended membership; see `checkly-test` for payload distinctions and command scope.
+
 ## Related Skills
 
 **Getting started:**

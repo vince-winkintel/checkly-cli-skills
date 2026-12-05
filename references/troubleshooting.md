@@ -57,6 +57,12 @@ For CLI **10.6.0+**, inspect the Node request and its source when deploy/preview
 
 For maintenance cron errors, check five fields, single numeric minute/hour, timezone and `startsAt` occurrence. The `startsAt`-to-`endsAt` duration must be shorter than every gap between consecutive occurrences, including across DST, so each window ends before the next starts. The API checks occurrence and non-overlap on deploy; local validation does not prove them. Remove interval/unit only as part of an approved schedule change. A skipped write-back may require manually merging the whole recurrence group. [Immutable recurrence contract](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/constructs/maintenance-window.ts) and [upstream server-check notes](https://github.com/checkly/checkly-cli/pull/1624).
 
+## Test scheduling rejects an existing group for a missing name
+
+When a check uses `group: CheckGroupV2.fromId(123)`, verify the effective project CLI is **10.7.1+**. The reference synthesizes to null, but an older runner's `stripContentHashes()` converted it into `{}`; the API interpreted that as a full, nameless group. The fixed test run sends `group: null`, while an absent group remains undefined and is omitted from JSON. Keep the authored reference; do not invent a name, replace it with an empty group, remove membership or redeploy as a workaround. A version-qualified launcher can delegate to the project's installed CLI.
+
+This affects synthesized test jobs, including grouped Playwright suites selected by `test`. Ordinary `pw-test` constructs an ungrouped ad hoc suite; `trigger`, `checks run`, deploy and recorded-session inspection have separate paths. See [test group references](../checkly-test/references/group-references.md) for the source-backed contract.
+
 ## Runtime Issues
 
 ### "Module not found"
