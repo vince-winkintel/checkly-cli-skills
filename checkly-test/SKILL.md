@@ -7,6 +7,9 @@ description: Test Checkly checks locally using npx checkly test command, includi
 
 Test Checkly checks locally with `npx checkly test`.
 
+
+CLI **10.7.0+** rejects `undefined`/`null` required channel values as not set and empty/whitespace-only strings as invalid, without reporting their values. This covers incident.io/Opsgenie/Telegram `apiKey`, PagerDuty `serviceKey`, Rootly `secret`, and Slack/webhook `url` (including inherited Rootly, incident.io and Teams URLs). Deploy/preview and `validate` check them; `test`, `pw-test` and normal `import plan` skip only this new presence check before config loads. Entitlement and Slack connection checks still apply, as do user-written module-load guards. TypeScript `!` is not a runtime guard. Supply approved values where deployment runs; never print secrets to diagnose this error. [Immutable predicate](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/alert-channel.ts), [command scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/import/plan.ts), [test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
+
 ## Quick start
 
 ```bash
@@ -39,6 +42,10 @@ npx checkly test-sessions get <session-id> --error-group <error-group-id> --full
 - ✅ Debugging check failures
 
 The CLI dispatches test sessions through Checkly's asynchronous scheduling API and watches scheduling before collecting results. Scheduling failures now fail fast with the server error instead of waiting for the per-check timeout. With `--detach`, the CLI confirms scheduling reached a terminal state before exiting, so dispatch failures still return non-zero.
+
+## Tests referencing existing groups
+
+For `group: CheckGroupV2.fromId(123)`, use CLI **10.7.1+** if scheduling fails because the group has no name. The run job must preserve `group: null` for the existing reference; an absent group stays `undefined`, and a declared group remains an object with content hashes stripped. Keep the authored reference and check the effective project CLI version instead of replacing or deploying the group. See [group payloads and command scope](references/group-references.md), including Playwright suites, the ad hoc `pw-test` path and separate triggered-run APIs.
 
 ## Empty selections, timeouts and early stopping
 

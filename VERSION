@@ -1,8 +1,19 @@
-1.0.25
+1.0.27
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
+
+- checkly-cli v10.7.1
+  - Reviewed the complete two-path comparison and release item #1636 against official source 67cb1d226c63279986551aa82ddb1324ea37aaf2 (baseline d166bcbb812eaa397da4d8df762c39ec777a3d1a); supplied independent verification covers 1853 blobs.
+  - Documented existing-group test payload null preservation, absent-group undefined semantics and declared-group content-hash stripping. The null-to-empty-object regression began in 10.0.0 and is fixed in 10.7.1.
+  - Traced test, ad hoc pw-test, triggered-run and deploy boundaries; retained inherited 10.7.0 guidance, true compatibility minima and historical help bytes/provenance. No new binary captures or full runtime validation claimed; offline evidence is external. Parent owns exact-candidate gates, independent review, checkpoints, commits and remote writes.
+
+- checkly-cli v10.7.0
+  - Reviewed the complete 67-path comparison and seven release PRs against official source d166bcbb812eaa397da4d8df762c39ec777a3d1a (baseline c54a1f87902bafe6800e03be82214d6e7bc6acc8); supplied verification covers 1853 blobs.
+  - Documented per-channel unset/null/empty/whitespace validation, test/pw-test/import exceptions, unchanged entitlement checks and stricter user guards; no actual secrets were read or logged.
+  - Reconciled external private-location reference precedence, formatting, nullable optional fields, experimental drift diffs and Playwright construct-only exports. Reviewed session/debug-parser and shared deploy-diff changes; no new runtime-engine floor or command flag.
+  - Source-backed summaries only; older help bytes/provenance and earlier minima retained. Offline checks and exact candidate identity are recorded externally. Parent owns gates, independent exact-candidate review, commits and remote writes.
 
 - checkly-cli v10.6.0
   - Reviewed all four release items and 51 changed Git leaves (48 compare entries including three renames) against official source c54a1f87902bafe6800e03be82214d6e7bc6acc8; supplied verification covers all 1833 blobs.

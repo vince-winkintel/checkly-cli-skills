@@ -57,6 +57,12 @@ For CLI **10.6.0+**, inspect the Node request and its source when deploy/preview
 
 For maintenance cron errors, check five fields, single numeric minute/hour, timezone and `startsAt` occurrence. The `startsAt`-to-`endsAt` duration must be shorter than every gap between consecutive occurrences, including across DST, so each window ends before the next starts. The API checks occurrence and non-overlap on deploy; local validation does not prove them. Remove interval/unit only as part of an approved schedule change. A skipped write-back may require manually merging the whole recurrence group. [Immutable recurrence contract](https://github.com/checkly/checkly-cli/blob/c54a1f87902bafe6800e03be82214d6e7bc6acc8/packages/cli/src/constructs/maintenance-window.ts) and [upstream server-check notes](https://github.com/checkly/checkly-cli/pull/1624).
 
+## Test scheduling rejects an existing group for a missing name
+
+When a check uses `group: CheckGroupV2.fromId(123)`, verify the effective project CLI is **10.7.1+**. The reference synthesizes to null, but an older runner's `stripContentHashes()` converted it into `{}`; the API interpreted that as a full, nameless group. The fixed test run sends `group: null`, while an absent group remains undefined and is omitted from JSON. Keep the authored reference; do not invent a name, replace it with an empty group, remove membership or redeploy as a workaround. A version-qualified launcher can delegate to the project's installed CLI.
+
+This affects synthesized test jobs, including grouped Playwright suites selected by `test`. Ordinary `pw-test` constructs an ungrouped ad hoc suite; `trigger`, `checks run`, deploy and recorded-session inspection have separate paths. See [test group references](../checkly-test/references/group-references.md) for the source-backed contract.
+
 ## Runtime Issues
 
 ### "Module not found"
@@ -120,6 +126,12 @@ await page.waitForFunction(() => document.readyState === 'complete')
 - Missing check locations warn: set public/private locations explicitly or through group/project defaults. Logical IDs longer than 255 characters fail validation.
 - Account/endpoint variables cannot change after authentication. Set them before CLI launch. `whoami --output json` identifies the effective account and its source.
 - Duplicate-install construct errors identify the packages involved. Use the project-installed CLI and align construct resolution; normal CLI delegation selects that installation.
+
+## Missing alert channel value
+
+CLI **10.7.0+** rejects `undefined`/`null` required channel values as not set and empty/whitespace-only strings as invalid, without reporting their values. This covers incident.io/Opsgenie/Telegram `apiKey`, PagerDuty `serviceKey`, Rootly `secret`, and Slack/webhook `url` (including inherited Rootly, incident.io and Teams URLs). Deploy/preview and `validate` check them; `test`, `pw-test` and normal `import plan` skip only this new presence check before config loads. Entitlement and Slack connection checks still apply, as do user-written module-load guards. TypeScript `!` is not a runtime guard. Supply approved values where deployment runs; never print secrets to diagnose this error. [Immutable predicate](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/alert-channel.ts), [command scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/import/plan.ts), [test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
+
+An import failure such as `Number value cannot be null` can be addressed with CLI **10.7.0+**, which omits the affected nullable optional fields during generation. Review resulting defaults rather than replacing nulls with invented values. [Immutable null regression cases](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/__tests__/null-value-codegen.spec.ts).
 
 ## Deployment
 
