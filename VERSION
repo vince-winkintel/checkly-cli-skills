@@ -1,8 +1,14 @@
-1.0.27
+1.0.28
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
+
+- checkly-cli v10.8.0–v10.8.1
+  - Reviewed the cumulative 38-path delta and all ten release PRs against official source 615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d, baseline 67cb1d226c63279986551aa82ddb1324ea37aaf2; supplied verification covers 1857 blobs.
+  - Documented maintenance description ownership/clearing, v2 incident-trigger deprecation and v3 routing, import/codegen reference precedence and write-back limits, unfinished result rendering, Markdown CR/pipe fixes and preview reporting without apply/commit prompts.
+  - Assessed dependency/tooling updates and the exact oxc-parser 0.159.0 pin fixing non-BMI2 x86-64 GNU/Linux exit 132 in 10.8.1 (regressed in 10.5.0). Host runtime floor is unchanged.
+  - Retained all still-needed 10.7.0/10.7.1 guidance, historical help bytes/provenance and earlier compatibility minima. Source-backed summaries only; no new binary capture, install or live operation. Offline checks and limitations are external; parent owns independent gates/review and all Git/remote writes.
 
 - checkly-cli v10.7.1
   - Reviewed the complete two-path comparison and release item #1636 against official source 67cb1d226c63279986551aa82ddb1324ea37aaf2 (baseline d166bcbb812eaa397da4d8df762c39ec777a3d1a); supplied independent verification covers 1853 blobs.

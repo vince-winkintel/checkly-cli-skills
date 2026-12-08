@@ -10,6 +10,8 @@ Test Checkly checks locally with `npx checkly test`.
 
 CLI **10.7.0+** rejects `undefined`/`null` required channel values as not set and empty/whitespace-only strings as invalid, without reporting their values. This covers incident.io/Opsgenie/Telegram `apiKey`, PagerDuty `serviceKey`, Rootly `secret`, and Slack/webhook `url` (including inherited Rootly, incident.io and Teams URLs). Deploy/preview and `validate` check them; `test`, `pw-test` and normal `import plan` skip only this new presence check before config loads. Entitlement and Slack connection checks still apply, as do user-written module-load guards. TypeScript `!` is not a runtime guard. Supply approved values where deployment runs; never print secrets to diagnose this error. [Immutable predicate](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/alert-channel.ts), [command scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/import/plan.ts), [test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
 
+For `Illegal instruction` / exit 132 during TypeScript parsing on non-BMI2 x86-64 GNU/Linux, use CLI **10.8.1+**: it pins `oxc-parser` to **0.159.0**, fixing the regression introduced in **10.5.0**. Verify the effective project CLI and lockfile because launchers can delegate locally. This is a host parser failure, not a remote test outcome; the Node 22.13.0 minimum is unchanged. [Exact dependency](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/package.json); [official compatibility notes](https://github.com/checkly/checkly-cli/releases/tag/10.8.1).
+
 ## Quick start
 
 ```bash
@@ -119,6 +121,8 @@ npx checkly test-sessions get <session-id> --watch
 npx checkly test-sessions get <session-id> --result <result-id>
 npx checkly test-sessions get <session-id> --error-group <error-group-id> --full-error
 ```
+
+CLI **10.8.0+** renders unfinished API/browser/multi-step result details without requiring run data: `RUNNING`/`CANCELLED` appear as `running`/`cancelled`, missing response time as `-`, and absent request/response/errors are tolerated. Finished results retain their outcome. This fixes `test-sessions get <session-id> --result <result-id>` and the shared formatter used by `checks get <check-id> --result <result-id>` in detail/Markdown output; it adds no test reporter field or polling guarantee. JSON retains the API payload, including pending data when supplied. [Result formatter](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/formatters/check-result-detail.ts); [result schema](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/rest/check-results.ts).
 
 ### `test-sessions list` flags
 

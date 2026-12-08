@@ -100,6 +100,12 @@ new ApiCheck('api-status-check', {  // <- logical ID
 4. **Synthesis**: Converted to API payload
 5. **Deployment**: Created/updated in Checkly
 
+## Legacy incident triggers
+
+CLI **10.8.0+** warns when a check or monitor sets `triggerIncident`; `IncidentTrigger` is deprecated, but this warning does not itself fail validation or remove existing v2 behavior in test, deploy or import. `StatusPage` and `StatusPageService` maintain existing v2 pages. For v3, use the component and tag-matching `StatusPageV3AutomationRule` example below; changing a service reference is not a v2-to-v3 migration. Review component coverage, tags and the automated incident management add-on before an authorized migration.
+
+Import/codegen now preserves object-valued triggers and accepts `StatusPageService.fromId()` as their service. Boolean-only legacy payloads cannot recover trigger settings. Deploy write-back can update literal `severity`, `name`, `description` and `notifySubscribers`, but service references and remote-only whole-trigger additions/removals need manual edits. Shared/computed objects and separately reported `origin: code` conflicts are refused. An `origin: both` leaf with a reported remote value can replace a local edit, including when both sides added the trigger; missing remote values are refused. Review proposed edits and skips before accepting write-back. See [trigger contract](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/incident.ts), [warning implementation](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/check.ts) and [write-back rules](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/services/write-back/plan.ts).
+
 ## Component-based Status Page V3
 
 Import `StatusPageV3`, `StatusPageV3Component`, and `StatusPageV3AutomationRule` from `checkly/constructs`. A v3 page has no legacy cards or `StatusPageService` resources: declare its hierarchy with components that point to the page. A `SERVICE` may be nested beneath a same-page `GROUP` through `parent`.
@@ -231,6 +237,12 @@ The explicit single retry above replaces the removed enabled retry toggle. For i
 
 For checks authored with `group: CheckGroupV2.fromId(123)`, CLI **10.7.1+** preserves the existing-group reference during test scheduling. Run-payload `group: null` is not an instruction to set the construct property to null or clear deployed membership. See `checkly-test` for missing-name failures and `checkly-groups` for reference authoring.
 
+## Maintenance description ownership
+
+CLI **10.8.0+** accepts optional `MaintenanceWindow.description` (documented maximum 2,000 characters). Synthesis always sends it: omission sends `null`, so the first deploy can clear an existing web description. Preserve desired text in code and inspect the plan before deployment. Import emits nonempty descriptions and omits undefined/null/empty strings. Write-back can copy a supplied description into code; a web-cleared/null description is skipped for manual editing, not automatically removed. Existing recurrence-group safeguards still apply.
+
+Sources: [description synthesis](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/maintenance-window.ts), [generation](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/maintenance-window-codegen.ts), [write-back cases](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/services/write-back/__tests__/plan.spec.ts).
+
 ## Maintenance windows
 
 ```typescript
@@ -238,6 +250,7 @@ import { MaintenanceWindow } from 'checkly/constructs'
 
 new MaintenanceWindow('weekly-maintenance', {
   name: 'Weekly maintenance',
+  description: 'Database maintenance; brief interruptions expected.', // CLI 10.8.0+
   startsAt: new Date('2027-01-04T07:00:00Z'),
   endsAt: new Date('2027-01-04T08:00:00Z'),
   repeatInterval: 1,

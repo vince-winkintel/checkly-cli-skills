@@ -41,6 +41,8 @@ npx checkly assets list --result-id <result-id> --view tree
 
 Asset types accepted by the CLI: `log`, `trace`, `video`, `screenshot`, `pcap`, `report`, `file`, and `all`.
 
+CLI **10.8.0+** keeps literal pipes in `assets list --view tree --output md` because the tree is a fenced text block; CRLF, LF and lone CR in tree lines become spaces. Shared Markdown table cells still escape pipes and now normalize all three line-break forms. This is display formatting, not a change to asset identity, download names or JSON. The GitHub test reporter has its own existing escaping contract. [Asset tree](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/formatters/assets.ts); [table escaping](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/formatters/render.ts).
+
 ## Download assets
 
 ```bash

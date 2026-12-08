@@ -7,6 +7,8 @@ description: Create and configure Checkly checks including API checks, browser c
 
 Create API checks, browser checks, and multi-step checks.
 
+CLI **10.8.0+** renders unfinished API/browser/multi-step result details without requiring run data: `RUNNING`/`CANCELLED` appear as `running`/`cancelled`, missing response time as `-`, and absent request/response/errors are tolerated. Finished results retain their outcome. This fixes `test-sessions get <session-id> --result <result-id>` and the shared formatter used by `checks get <check-id> --result <result-id>` in detail/Markdown output; it adds no test reporter field or polling guarantee. JSON retains the API payload, including pending data when supplied. [Result formatter](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/formatters/check-result-detail.ts); [result schema](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/rest/check-results.ts).
+
 ## Check types overview
 
 | Check Type | Use Case | Technology |
