@@ -7,6 +7,9 @@ description: Configure Checkly CLI projects with checkly.config.ts including pro
 
 Configure Checkly CLI projects with `checkly.config.ts`.
 
+
+CLI **10.7.0+** rejects `undefined`/`null` required channel values as not set and empty/whitespace-only strings as invalid, without reporting their values. This covers incident.io/Opsgenie/Telegram `apiKey`, PagerDuty `serviceKey`, Rootly `secret`, and Slack/webhook `url` (including inherited Rootly, incident.io and Teams URLs). `deploy` (including `deploy --preview`) and `validate` check them; `test`, `pw-test` and normal `import plan` (including `--preview`) skip only this new presence check before config loads. Entitlement and Slack connection checks still apply, as do user-written module-load guards. TypeScript `!` is not a runtime guard. Supply approved values where deployment runs; never print secrets to diagnose this error. [Immutable predicate](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/constructs/alert-channel.ts), [command scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/import/plan.ts), [test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
+
 ## Quick start
 
 ```typescript
@@ -612,6 +615,10 @@ npm install --save-dev checkly
    ```bash
    npx checkly test --verbose
    ```
+
+## Existing-group test scheduling
+
+Use `group: CheckGroupV2.fromId(123)` for an existing group, including a `playwrightChecks` entry. A missing group-name error while scheduling tests can be a run-payload problem rather than a missing config name: CLI **10.7.1+** preserves the reference's null group definition. Verify the effective project CLI version and retain intended membership; see `checkly-test` for payload distinctions and command scope.
 
 ## Related Skills
 

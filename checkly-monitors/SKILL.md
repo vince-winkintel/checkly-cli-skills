@@ -9,6 +9,8 @@ Health and infrastructure checks without browser code execution.
 
 Retired `me-south-1` (Bahrain) is invalid in monitor locations and inherited defaults. Remove or replace it before validation, testing or deployment.
 
+CLI **10.8.0+** warns when monitors set legacy `triggerIncident`, which only works with v2 status pages; the warning does not itself block validation. For v3 automation, use `StatusPageV3AutomationRule` matching check tags and targeting v3 components. Import preserves object-valued triggers, but boolean-only old payloads cannot recover settings. Write-back supports scalar trigger edits; service changes and whole-trigger additions/removals require manual review. [Monitor validation](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/monitor.ts), [generation](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/constructs/check-codegen.ts), [write-back](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/services/write-back/plan.ts).
+
 ## Monitor types
 
 | Monitor | Use case | Checks |

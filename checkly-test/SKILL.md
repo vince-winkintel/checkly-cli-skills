@@ -7,6 +7,11 @@ description: Test Checkly checks locally using npx checkly test command, includi
 
 Test Checkly checks locally with `npx checkly test`.
 
+
+`test` and `pw-test` skip the CLI **10.7.0+** alert-channel value check; entitlement and Slack connection checks still apply, and user-written module-load guards can still require secrets. `deploy` (including `deploy --preview`) and `validate` retain the value check, while normal `import plan` (including `--preview`) skips it; see `checkly-deploy` for deployment guidance. Never print secrets to diagnose failures. [Immutable test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/test.ts), [pw-test scope](https://github.com/checkly/checkly-cli/blob/d166bcbb812eaa397da4d8df762c39ec777a3d1a/packages/cli/src/commands/pw-test.ts).
+
+For `Illegal instruction` / exit 132 during TypeScript parsing on non-BMI2 x86-64 GNU/Linux, use CLI **10.8.1+**: it pins `oxc-parser` to **0.159.0**, fixing the regression introduced in **10.5.0**. Verify the effective project CLI and lockfile because launchers can delegate locally. This is a host parser failure, not a remote test outcome; the Node 22.13.0 minimum is unchanged. [Exact dependency](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/package.json); [official compatibility notes](https://github.com/checkly/checkly-cli/releases/tag/10.8.1).
+
 ## Quick start
 
 ```bash
@@ -39,6 +44,10 @@ npx checkly test-sessions get <session-id> --error-group <error-group-id> --full
 - ✅ Debugging check failures
 
 The CLI dispatches test sessions through Checkly's asynchronous scheduling API and watches scheduling before collecting results. Scheduling failures now fail fast with the server error instead of waiting for the per-check timeout. With `--detach`, the CLI confirms scheduling reached a terminal state before exiting, so dispatch failures still return non-zero.
+
+## Tests referencing existing groups
+
+For `group: CheckGroupV2.fromId(123)` or `group: CheckGroupV1.fromId(123)`, use CLI **10.7.1+** if scheduling fails with `checkRunJobs[0].group.name is required`. The run job must preserve `group: null` for the existing reference; an absent group stays `undefined`, and a declared group remains an object with content hashes stripped. Keep the authored reference and check the effective project CLI version instead of replacing or deploying the group. See [group payloads and command scope](references/group-references.md), including Playwright suites, ad hoc `pw-test`, triggered runs and deploy boundaries.
 
 ## Empty selections, timeouts and early stopping
 
@@ -112,6 +121,8 @@ npx checkly test-sessions get <session-id> --watch
 npx checkly test-sessions get <session-id> --result <result-id>
 npx checkly test-sessions get <session-id> --error-group <error-group-id> --full-error
 ```
+
+CLI **10.8.0+** renders unfinished API/browser/multi-step result details without requiring run data: `RUNNING`/`CANCELLED` appear as `running`/`cancelled`, missing response time as `-`, and absent request/response/errors are tolerated. Finished results retain their outcome. This fixes `test-sessions get <session-id> --result <result-id>` and the shared formatter used by `checks get <check-id> --result <result-id>` in detail/Markdown output; it adds no test reporter field or polling guarantee. JSON retains the API payload, including pending data when supplied. [Result formatter](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/formatters/check-result-detail.ts); [result schema](https://github.com/checkly/checkly-cli/blob/615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d/packages/cli/src/rest/check-results.ts).
 
 ### `test-sessions list` flags
 

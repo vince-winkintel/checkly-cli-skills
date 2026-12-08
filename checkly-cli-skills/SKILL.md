@@ -45,7 +45,7 @@ The current Checkly CLI requires Node.js 22.13.0 or later. Verify `node --versio
 
 ## Process and output contract
 
-For source-backed details on reporter streams, validation, crash reporting, and error diagnosis, read [runtime contracts](references/runtime-contracts.md).
+For source-backed details on reporter streams, validation, crash reporting, native-parser compatibility and error diagnosis, read [runtime contracts](references/runtime-contracts.md).
 
 Commands return results on stdout and progress, warnings, human-readable errors, hints and prompts on stderr. Keep streams separate for JSON parsing. Exit codes: 0 success, 1 failure, 2 invalid flags/arguments, 3 confirmation required. A second Ctrl+C terminates with SIGINT (shell status 130).
 
@@ -58,9 +58,15 @@ A global CLI, `pnpm dlx checkly`, or version-qualified `npx checkly` delegates t
 `init` can initialize an empty directory in CI/agent mode, including creating package.json. Agent output uses `status: "success"` or `status: "error"` with `message`; failures exit 1. `api` preserves binary bytes and JSON string/null responses; `--jq` requires JSON.
 
 
+For CLI **10.7.0+** missing alert secret/API key/webhook URL diagnostics, use `checkly-constructs` or `checkly-config`; for external private-location slug generation, nullable resources, formatting, drift diffs and Playwright construct exports, use `checkly-import`. Test/import secret-check exemptions preserve entitlement checks.
+
 For Rootly alert channels or maintenance cron schedules (`repeatCron`), use `checkly-constructs`; for Playwright Node version/range detection or refusal, use `checkly-playwright`; for deploy Node output and preview validation failures, use `checkly-deploy`. These contracts describe CLI **10.6.0+**; earlier compatibility minima below remain unchanged.
 
 `validate` is listed as a core command in CLI **10.5.0+**. Route project validation and alert integration refusal to `checkly-config`. `npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
+
+For existing-group test scheduling failures (`checkRunJobs[0].group.name is required` with `CheckGroupV2.fromId()` or `CheckGroupV1.fromId()`), route to `checkly-test` and `checkly-groups`. CLI **10.7.1+** preserves null group references in test payloads; this does not change deploy ownership or triggered-run APIs.
+
+For maintenance description ownership (omission clears stored text) and legacy `triggerIncident` deprecation/v3 automation, use `checkly-constructs` and `checkly-deploy`; for import preview reporting, use `checkly-import`; for unfinished result rendering, use `checkly-test`. For native-parser `Illegal instruction` / exit 132 on non-BMI2 x86-64 GNU/Linux, read [runtime contracts](references/runtime-contracts.md#native-parser-compatibility). These contracts require CLI **10.8.0+**, except the parser correction requires **10.8.1+**.
 
 ## Choose CLI or MCP first
 
