@@ -52,7 +52,7 @@ import { CheckGroupV2 } from 'checkly/constructs'
 export const existingGroup = CheckGroupV2.fromId(123)
 ```
 
-A reference links the existing group without managing its definition. For tests of checks using this reference, CLI **10.7.1+** preserves the run-job `group: null`; no group stays `undefined`, while a declared group sends an object. A missing-name scheduling error can indicate an older project CLI turned the reference into `{}`. Keep the reference rather than creating a replacement group; see `checkly-test` and its [payload guidance](../checkly-test/references/group-references.md).
+A reference links the existing group without managing its definition; legacy `CheckGroupV1.fromId()` produces the same reference. For tests of checks using either factory, CLI **10.7.1+** preserves the run-job `group: null`; no group stays `undefined`, while a declared group sends an object. The scheduling error `checkRunJobs[0].group.name is required` can indicate an older project CLI turned the reference into `{}`. Keep the reference rather than creating a replacement group; see `checkly-test`, `references/group-references.md`, for payload guidance.
 
 ## Suite grouping and defaults
 

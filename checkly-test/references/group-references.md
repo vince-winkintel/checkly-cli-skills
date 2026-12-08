@@ -1,18 +1,18 @@
 # Existing-group references in test sessions
 
-Use `group: CheckGroupV2.fromId(123)` to reference an existing numeric group ID without managing the group. Do not supply the removed construct property `groupId`, replace the reference with an empty group, or set the authoring property `group: null` to repair a run error.
+Use `group: CheckGroupV2.fromId(123)` or `group: CheckGroupV1.fromId(123)` to reference an existing numeric group ID without managing the group (`CheckGroup` is the legacy export of `CheckGroupV1`). Both produce a `CheckGroupRef`. Do not supply the removed construct property `groupId`, replace the reference with an empty group, or set the authoring property `group: null` to repair a run error.
 
 CLI **10.7.1+** preserves the following test-run payload distinctions:
 
 | Authored membership | Synthesized run-job `group` | Meaning |
 |---|---|---|
-| `CheckGroupV2.fromId(123)` | `null` | Existing group; the check's `groupId` reference identifies it. |
+| `CheckGroupV2.fromId(123)` or `CheckGroupV1.fromId(123)` | `null` | Existing group; the check's `groupId` reference identifies it. |
 | No group | `undefined` (omitted from JSON) | No inline group definition or group reference. |
 | Locally declared group | Object with content hashes stripped | Inline group definition, including its name. |
 
 The run-job `group` is a transport field, distinct from the construct's `group` property. `CheckGroupRef.synthesize()` returns `null`; `stripContentHashes()` spreads its argument into an object. Passing that null through the helper produces `{}`, which the API treats as a full group definition and rejects for having no name. The fixed runner bypasses the helper for null/undefined while continuing to strip check and declared-group content hashes.
 
-If a test using an existing group fails with a missing group name, check the effective project CLI version and use **10.7.1+**. A version-qualified launcher can delegate to the project's installed CLI, so changing only the launcher may not change the executing version. Keep the valid reference and intended membership; do not create, rename, adopt or redeploy the group as a workaround.
+If a test using an existing group fails with `checkRunJobs[0].group.name is required`, check the effective project CLI version and use **10.7.1+**. A version-qualified launcher can delegate to the project's installed CLI, so changing only the launcher may not change the executing version. Keep the valid reference and intended membership; do not create, rename, adopt or redeploy the group as a workaround. [Official failure diagnosis](https://github.com/checkly/checkly-cli/releases/tag/10.7.1); [V1 reference factory](https://github.com/checkly/checkly-cli/blob/67cb1d226c63279986551aa82ddb1324ea37aaf2/packages/cli/src/constructs/check-group-v1.ts); [V2 inheritance](https://github.com/checkly/checkly-cli/blob/67cb1d226c63279986551aa82ddb1324ea37aaf2/packages/cli/src/constructs/check-group-v2.ts).
 
 ## Command scope
 
