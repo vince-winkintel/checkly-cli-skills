@@ -1,6 +1,7 @@
 ---
 name: checkly-checks
 description: Create and configure Checkly checks including API checks, browser checks, and multi-step checks. Covers check types, assertions, retry strategies, and Playwright integration. Use when creating synthetic monitoring checks, validating APIs, testing web applications, or defining check behavior. Triggers on create check, API check, browser check, Playwright, assertions, monitoring.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly checks

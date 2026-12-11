@@ -1,6 +1,7 @@
 ---
 name: checkly-members
 description: List and manage Checkly account members and pending invites with checkly members. Use when auditing account access, filtering members by role/status, updating a member role, or removing a member. Triggers on checkly members, account members, list members, update member role, delete member, pending invites.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly members

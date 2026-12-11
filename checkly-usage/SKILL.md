@@ -1,6 +1,7 @@
 ---
 name: checkly-usage
 description: Inspect Checkly account plans, entitlements, feature limits, plan limits, private-location entitlements, contract credits, self-service USD usage, projections, and overage spending caps. Use when selecting usage filters, interpreting machine output, or reviewing an explicitly authorized spending-cap set or removal. Triggers on checkly account plan, checkly account usage, checkly account spending-cap, usage terms, usage summary, usage series, per-period consumption, private-location availability, spending cap.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # Checkly account plan, usage and spending cap

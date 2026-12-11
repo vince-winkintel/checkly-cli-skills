@@ -1,6 +1,7 @@
 ---
 name: checkly-test
 description: Test Checkly checks locally using checkly test command, including filtering, reporters, retry strategies, and debugging workflows. Use when testing checks before deployment, validating changes, debugging failures, or running checks in CI/CD. Triggers on checkly test, test checks, run checks locally, check validation, debug checks.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly test

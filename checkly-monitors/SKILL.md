@@ -1,6 +1,7 @@
 ---
 name: checkly-monitors
 description: Create health and infrastructure monitors including heartbeat, TCP, DNS, ICMP, URL, gRPC, SSL, and traceroute monitors. Use for uptime monitoring, service availability, TLS certificate validation, gRPC health or behavior checks, network path diagnostics, DNS validation, and infrastructure health without browser code. Triggers on heartbeat, TCP monitor, DNS monitor, ICMP monitor, ping monitor, URL monitor, gRPC monitor, SSL monitor, certificate expiry, traceroute, health check, uptime monitoring.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly monitors

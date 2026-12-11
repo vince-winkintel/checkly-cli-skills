@@ -1,6 +1,7 @@
 ---
 name: checkly-cli-skills
 description: Comprehensive Checkly CLI command reference and Monitoring as Code workflows. Use when user mentions Checkly CLI, monitoring as code, synthetic monitoring, API checks, browser checks, Playwright testing, GitHub Check re-runs, gRPC/SSL/traceroute monitors, check deployment, account plans, entitlements, organization usage, credits, spending caps, or checkly commands. Routes to specialized sub-skills for auth, config, checks, monitors, testing, deployment, imports, account plan and usage, constructs, and advanced patterns. Triggers on checkly, GitHub Check Re-run button, repository_dispatch, monitoring as code, synthetic monitoring, checkly cli, checkly.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 metadata:
   {
     "openclaw":
@@ -47,6 +48,10 @@ The current Checkly CLI requires Node.js 22.13.0 or later. Verify `node --versio
 ## CLI invocation
 
 Commands in this skill pack are written as `checkly <command>`. Run them with a version-pinned Checkly CLI: install it in the project with `npm install --save-dev checkly@10.10.0`, commit the lockfile, and invoke it through the package manager (`npx --no-install checkly <command>` or `pnpm exec checkly <command>`), or install the same version globally. Do not run Checkly through a package runner that downloads an unpinned version on demand.
+
+## Credentials and data handling
+
+This skill pack needs two credentials, read by the Checkly CLI from the environment or from `checkly login`: `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID`. Every other variable in the examples (`API_TOKEN`, `TEST_EMAIL`, `TEST_PASSWORD`, `NPM_TOKEN`, `API_BASE_URL`) is a placeholder for the user's own application and is not required by Checkly. Do not open, print, copy or transmit files that hold credentials or registry tokens; pass secrets only as environment-variable references. Commands that change a Checkly account (`deploy`, `destroy`, `import commit`, `members update`, `members delete`, `account spending-cap`) need explicit user approval before they run.
 
 ## Process and output contract
 

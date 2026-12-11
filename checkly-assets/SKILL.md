@@ -1,6 +1,7 @@
 ---
 name: checkly-assets
 description: List and download Checkly result assets with checkly assets. Use when investigating failed checks or test sessions and needing logs, traces, videos, screenshots, pcap captures, reports, or files from a result. Triggers on checkly assets, result assets, download screenshot, download trace, failure artifacts, result manifest.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly assets

@@ -1,6 +1,7 @@
 ---
 name: checkly-auth
 description: Manage Checkly CLI authentication including login/logout, current user and service API keys, legacy-key migration, auth status, and account switching. Use when setting up Checkly CLI for the first time or troubleshooting credentials. Triggers on checkly login, checkly logout, authentication, user API key, service API key, legacy account API key, account ID, credentials.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly auth

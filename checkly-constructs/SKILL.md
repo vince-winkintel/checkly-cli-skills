@@ -1,6 +1,7 @@
 ---
 name: checkly-constructs
 description: Understand the Checkly constructs system including resource lifecycle, logical IDs, configuration inheritance, and the Session/Project abstraction. Use when debugging construct issues, understanding resource management, or working with advanced patterns. Triggers on constructs, logical ID, resource management, project structure, Rootly alert channels, maintenance windows, repeatCron, statusPageVisibility, maintenance reminders.
+allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # checkly constructs
