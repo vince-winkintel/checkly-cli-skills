@@ -1,15 +1,17 @@
 ---
 name: checkly-assets
-description: List and download Checkly result assets with npx checkly assets. Use when investigating failed checks or test sessions and needing logs, traces, videos, screenshots, pcap captures, reports, or files from a result. Triggers on checkly assets, result assets, download screenshot, download trace, failure artifacts, result manifest.
+description: List and download Checkly result assets with checkly assets. Use when investigating failed checks or test sessions and needing logs, traces, videos, screenshots, pcap captures, reports, or files from a result. Triggers on checkly assets, result assets, download screenshot, download trace, failure artifacts, result manifest.
 ---
 
 # checkly assets
+
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
 
 List and download result assets captured for Checkly check results and test-session results.
 
 ## When to use
 
-Use `npx checkly assets` after you have a result ID from `npx checkly checks get --result ...`, `npx checkly test-sessions get`, or Checkly UI failure details.
+Use `checkly assets` after you have a result ID from `checkly checks get --result ...`, `checkly test-sessions get`, or Checkly UI failure details.
 
 Assets are investigation artifacts. They can include sensitive request/response data, logs, traces, videos, screenshots, packet captures, reports, or arbitrary files produced by the check. Treat downloaded files as user/application data.
 
@@ -17,26 +19,26 @@ Assets are investigation artifacts. They can include sensitive request/response 
 
 ```bash
 # List all assets for a result
-npx checkly assets list --result-id <result-id>
+checkly assets list --result-id <result-id>
 
 # For a scheduled check result, include the check ID when available
-npx checkly assets list --check-id <check-id> --result-id <result-id>
+checkly assets list --check-id <check-id> --result-id <result-id>
 
 # For a test-session result, include the test session ID when available
-npx checkly assets list --test-session-id <test-session-id> --result-id <result-id>
+checkly assets list --test-session-id <test-session-id> --result-id <result-id>
 
 # Machine-readable output for automation
-npx checkly assets list --result-id <result-id> --output json
+checkly assets list --result-id <result-id> --output json
 ```
 
 Useful filters:
 
 ```bash
-npx checkly assets list --result-id <result-id> --type screenshot
-npx checkly assets list --result-id <result-id> --type trace
-npx checkly assets list --result-id <result-id> --type log
-npx checkly assets list --result-id <result-id> --asset "*.png"
-npx checkly assets list --result-id <result-id> --view tree
+checkly assets list --result-id <result-id> --type screenshot
+checkly assets list --result-id <result-id> --type trace
+checkly assets list --result-id <result-id> --type log
+checkly assets list --result-id <result-id> --asset "*.png"
+checkly assets list --result-id <result-id> --view tree
 ```
 
 Asset types accepted by the CLI: `log`, `trace`, `video`, `screenshot`, `pcap`, `report`, `file`, and `all`.
@@ -47,21 +49,21 @@ CLI **10.8.0+** keeps literal pipes in `assets list --view tree --output md` bec
 
 ```bash
 # Download all assets for a result into a local directory
-npx checkly assets download --result-id <result-id> --dir ./checkly-assets
+checkly assets download --result-id <result-id> --dir ./checkly-assets
 
 # Download only screenshots or traces
-npx checkly assets download --result-id <result-id> --type screenshot --dir ./checkly-assets
-npx checkly assets download --result-id <result-id> --type trace --dir ./checkly-assets
+checkly assets download --result-id <result-id> --type screenshot --dir ./checkly-assets
+checkly assets download --result-id <result-id> --type trace --dir ./checkly-assets
 
 # Select by exact asset name or glob
-npx checkly assets download --result-id <result-id> --asset "*.har" --dir ./checkly-assets
+checkly assets download --result-id <result-id> --asset "*.har" --dir ./checkly-assets
 ```
 
 Overwrite/skip behavior:
 
 ```bash
-npx checkly assets download --result-id <result-id> --dir ./checkly-assets --skip-existing
-npx checkly assets download --result-id <result-id> --dir ./checkly-assets --force
+checkly assets download --result-id <result-id> --dir ./checkly-assets --skip-existing
+checkly assets download --result-id <result-id> --dir ./checkly-assets --force
 ```
 
 Use `--output json` when a script needs the download result.
@@ -70,19 +72,19 @@ Use `--output json` when a script needs the download result.
 
 1. Get the failed check and recent result IDs:
    ```bash
-   npx checkly checks get <check-id> --output json
+   checkly checks get <check-id> --output json
    ```
 2. Drill into the failing result and include retry attempts when needed:
    ```bash
-   npx checkly checks get <check-id> --result <result-id> --include-attempts --output json
+   checkly checks get <check-id> --result <result-id> --include-attempts --output json
    ```
 3. List available artifacts:
    ```bash
-   npx checkly assets list --check-id <check-id> --result-id <result-id> --output json
+   checkly assets list --check-id <check-id> --result-id <result-id> --output json
    ```
 4. Download only the assets needed for diagnosis:
    ```bash
-   npx checkly assets download --check-id <check-id> --result-id <result-id> --type trace --dir ./checkly-assets
+   checkly assets download --check-id <check-id> --result-id <result-id> --type trace --dir ./checkly-assets
    ```
 
 ## Safety notes

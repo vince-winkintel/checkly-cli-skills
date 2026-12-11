@@ -6,7 +6,7 @@
 
 ```bash
 # Solution 1: Interactive login
-npx checkly login
+checkly login
 
 # Solution 2: Environment variables
 export CHECKLY_API_KEY="cu_xxx"
@@ -17,7 +17,7 @@ export CHECKLY_ACCOUNT_ID="12345"
 
 1. Verify credentials:
    ```bash
-   npx checkly whoami
+   checkly whoami
    ```
 
 2. Regenerate API key in Checkly UI if expired
@@ -91,7 +91,7 @@ Package not available in Checkly runtime:
 
 ```bash
 # Check supported packages
-npx checkly test --verify-runtime-dependencies
+checkly test --verify-runtime-dependencies
 ```
 
 See [Checkly Runtimes](https://www.checklyhq.com/docs/runtimes/)
@@ -161,11 +161,11 @@ An import failure such as `Number value cannot be null` can be addressed with CL
 
 ```bash
 # Show all errors
-npx checkly validate
+checkly validate
 
 # Fix errors in code
 # Re-validate
-npx checkly validate
+checkly validate
 ```
 
 ### "Quota exceeded"
@@ -181,7 +181,7 @@ npx checkly validate
 Use verbose mode to debug local test execution:
 
 ```bash
-npx checkly test --verbose
+checkly test --verbose
 ```
 
 Shows full request/response details.
@@ -189,8 +189,8 @@ Shows full request/response details.
 For deployed failures, inspect the check record and recent runs:
 
 ```bash
-npx checkly checks get <check-id>
-npx checkly checks get <check-id> --output json
+checkly checks get <check-id>
+checkly checks get <check-id> --output json
 ```
 
 Look for `errorGroups`, `rootCause`, or `RCA` fields. If Rocky AI already produced a root-cause analysis, reuse that before adding more manual debugging advice.
@@ -204,12 +204,12 @@ If `rca run` reports `Rocky AI is disabled for this account.`, it exits 1 and in
 Use read-only structured evidence; table output can omit critical alerting fields.
 
 ```bash
-npx checkly checks get <check-id> --output json
-npx checkly api /v1/checks/<check-id>
-npx checkly alert-channels list --output json --limit 100
+checkly checks get <check-id> --output json
+checkly api /v1/checks/<check-id>
+checkly alert-channels list --output json --limit 100
 ```
 
-If the raw REST check payload has a non-null `groupId`, fetch groups once with `npx checkly api /v1/check-groups` and match that ID. Compare only returned `activated`, `muted`, `groupId`, `alertSettings`, `useGlobalAlertSettings`, `alertChannelSubscriptions`, `doubleCheck`, and `retryStrategy` fields. The removal of `groupId` and `doubleCheck` from construct inputs does not remove those API fields; inspect both retry fields on existing checks. Do not probe guessed account/global alert endpoints; if only `useGlobalAlertSettings: true` is visible, report that the global policy details were unavailable in the inspected output.
+If the raw REST check payload has a non-null `groupId`, fetch groups once with `checkly api /v1/check-groups` and match that ID. Compare only returned `activated`, `muted`, `groupId`, `alertSettings`, `useGlobalAlertSettings`, `alertChannelSubscriptions`, `doubleCheck`, and `retryStrategy` fields. The removal of `groupId` and `doubleCheck` from construct inputs does not remove those API fields; inspect both retry fields on existing checks. Do not probe guessed account/global alert endpoints; if only `useGlobalAlertSettings: true` is visible, report that the global policy details were unavailable in the inspected output.
 
 ### Environment Variable Not Working
 
@@ -236,12 +236,12 @@ environmentVariables: [
 
 1. **Check CLI version**:
    ```bash
-   npx checkly --version
+   checkly --version
    ```
 
 2. **Enable verbose logging**:
    ```bash
-   npx checkly test --verbose
+   checkly test --verbose
    ```
 
 3. **Community & Support**:

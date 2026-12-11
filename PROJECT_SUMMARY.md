@@ -19,7 +19,7 @@
 - `checkly-usage` - Account plans and usage reports
 - `checkly-auth` - Authentication and login workflows
 - `checkly-config` - Configuration files and project setup
-- `checkly-test` - Local testing with npx checkly test
+- `checkly-test` - Local testing with checkly test
 - `checkly-deploy` - Deployment to Checkly cloud
 - `checkly-import` - Import existing checks from UI
 - `checkly-checks` - API checks, browser checks, multi-step checks

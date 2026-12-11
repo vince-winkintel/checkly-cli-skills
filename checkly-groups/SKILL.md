@@ -5,6 +5,8 @@ description: Organize checks with CheckGroups for shared configuration, settings
 
 # checkly groups
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 Organize checks with shared configuration.
 
 ## Location validation

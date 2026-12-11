@@ -5,6 +5,8 @@ description: Advanced Checkly CLI features including retry strategies, reporters
 
 # checkly advanced
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 Advanced Checkly CLI features and patterns.
 
 ## Retry Strategies
@@ -69,13 +71,13 @@ With CLI **10.6.0+**, Playwright Node versions/ranges are sent to Checkly after 
 ### List reporter (default outside CI and agent mode)
 
 ```bash
-npx checkly test --reporter=list
+checkly test --reporter=list
 ```
 
 ### Dot reporter (compact)
 
 ```bash
-npx checkly test --reporter=dot
+checkly test --reporter=dot
 ```
 
 ### JSON reporter
@@ -83,13 +85,13 @@ npx checkly test --reporter=dot
 Parse `./checkly-json-report.json`, or the path in `CHECKLY_REPORTER_JSON_OUTPUT`, rather than piping stdout into a JSON parser.
 
 ```bash
-npx checkly test --reporter=json
+checkly test --reporter=json
 ```
 
 ### GitHub Markdown reporter
 
 ```bash
-npx checkly test --reporter=github
+checkly test --reporter=github
 ```
 
 Writes a Markdown summary to `./checkly-github-report.md`, or the path in
@@ -101,7 +103,7 @@ With CLI **10.5.0+**, when a session supplies a `Link` column, a run-error row w
 ### CI reporter
 
 ```bash
-npx checkly test --reporter=ci
+checkly test --reporter=ci
 ```
 
 ## GitHub Check re-runs
@@ -161,13 +163,13 @@ new ApiCheck('check', {
 
 ```bash
 # Verify runtime dependencies
-npx checkly test --verify-runtime-dependencies
+checkly test --verify-runtime-dependencies
 
 # Show verbose output
-npx checkly test --verbose
+checkly test --verbose
 
 # Validate without running
-npx checkly validate
+checkly validate
 ```
 
 ## Custom patterns

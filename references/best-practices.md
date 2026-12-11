@@ -70,7 +70,7 @@ new ApiCheck('super-critical', {
 
 **Checkly CLI Authentication** (required for deployment):
 ```bash
-# Required by Checkly CLI for 'npx checkly deploy'
+# Required by Checkly CLI for 'checkly deploy'
 CHECKLY_API_KEY=cu_xxx
 CHECKLY_ACCOUNT_ID=12345
 ```
@@ -154,10 +154,10 @@ Immediate post-deploy runs require `--schedule-on-deploy`; recurring check sched
 npx playwright test __checks__/new-feature.spec.ts
 
 # 2. Checkly runtime validation
-npx checkly test __checks__/new-feature.spec.ts
+checkly test __checks__/new-feature.spec.ts
 
 # 3. Deploy to production
-npx checkly deploy --force
+checkly deploy --force
 ```
 
 ### CI/CD Integration
@@ -168,13 +168,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - run: npx checkly test
+      - run: checkly test
   
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main'
     steps:
-      - run: npx checkly deploy --force
+      - run: checkly deploy --force
 ```
 
 ## Version Control
@@ -276,19 +276,19 @@ new ApiCheck('api-orders', { ... })
 ### Enable Verbose Output
 
 ```bash
-npx checkly test --verbose
+checkly test --verbose
 ```
 
 ### Verify Runtime Dependencies
 
 ```bash
-npx checkly test --verify-runtime-dependencies
+checkly test --verify-runtime-dependencies
 ```
 
 ### Check Configuration
 
 ```bash
-npx checkly validate
+checkly validate
 ```
 
 ## Related Resources

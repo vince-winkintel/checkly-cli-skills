@@ -5,6 +5,8 @@ description: Configure Checkly CLI projects with checkly.config.ts including pro
 
 # checkly config
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 Configure Checkly CLI projects with `checkly.config.ts`.
 
 
@@ -91,7 +93,7 @@ This runner-level setting applies to the one code bundle shared by all Playwrigh
 
 ## Project validation
 
-`npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
+`checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
 
 For the visible core command, flags, diagnostic order, alert entitlement refusal and exemptions, read [project validation](references/validation.md).
 
@@ -99,7 +101,7 @@ For the visible core command, flags, diagnostic order, alert entitlement refusal
 
 Commands that load `checkly.config.*` collect configuration problems and render them with config-file attribution instead of stopping at the first error. `test`, `pw-test`, `validate`, `deploy`, and `import plan` show config diagnostics before project or construct diagnostics; fatal config diagnostics exit with status 1. Read and fix the full set before rerunning rather than addressing only the first line.
 
-`checkly trigger` also rejects an invalid config instead of silently continuing. A missing or otherwise unloadable config can still be tolerated by trigger-only workflows, so use `npx checkly validate` when the config itself must be proved valid. Human-readable diagnostics go to stderr; command results go to stdout. Use exit status to distinguish failure (1), invalid arguments (2), and pending confirmation (3). Removed properties are errors, including when passed through JavaScript or type casts.
+`checkly trigger` also rejects an invalid config instead of silently continuing. A missing or otherwise unloadable config can still be tolerated by trigger-only workflows, so use `checkly validate` when the config itself must be proved valid. Human-readable diagnostics go to stderr; command results go to stdout. Use exit status to distinguish failure (1), invalid arguments (2), and pending confirmation (3). Removed properties are errors, including when passed through JavaScript or type casts.
 
 Constructs may be declared directly in `checkly.config.*`. The CLI records that config file as their declaring source, so relative paths on those constructs resolve from the config file's directory rather than the shell's working directory. This includes a config-declared `CheckGroup`'s `browserChecks.testMatch` and a setup script's `entrypoint`; keep those paths relative to the config file and do not rewrite them as process-relative workarounds.
 
@@ -279,7 +281,7 @@ Configure CLI behavior. Omit `reporters` for automatic `ci` output in CI/agent m
 ```typescript
 {
   cli: {
-    runLocation: string,            // Default location for 'npx checkly test'
+    runLocation: string,            // Default location for 'checkly test'
     privateRunLocation: string,     // Private location slug
     verbose: boolean,               // Show full logs
     reporters: string[],            // Default reporters
@@ -448,7 +450,7 @@ checks: {
 **To check available runtimes:**
 ```bash
 # Runtime info shown during test/deploy
-npx checkly test
+checkly test
 ```
 
 ### Environment variables
@@ -479,7 +481,7 @@ export default defineConfig({
 
 1. **Create project with scaffolding:**
    ```bash
-   npm create checkly@latest
+   npm create checkly@10.10.0
    cd my-checkly-project
    ```
 
@@ -500,7 +502,7 @@ export default defineConfig({
 
 3. **Test configuration:**
    ```bash
-   npx checkly validate
+   checkly validate
    ```
 
 ### Migrating from auto-generated config
@@ -527,7 +529,7 @@ If CLI generates config automatically (when `playwright.config.ts` exists):
 
 3. **Validate:**
    ```bash
-   npx checkly validate
+   checkly validate
    ```
 
 ### Adding browser check auto-discovery
@@ -558,7 +560,7 @@ Enable auto-discovery for Playwright specs:
 
 4. **Test discovery:**
    ```bash
-   npx checkly test
+   checkly test
    # Should show auto-discovered checks
    ```
 
@@ -583,7 +585,7 @@ Enable auto-discovery for Playwright specs:
 
 3. Test:
    ```bash
-   npx checkly validate
+   checkly validate
    ```
 
 ### "Cannot find module 'checkly'"
@@ -592,7 +594,7 @@ Enable auto-discovery for Playwright specs:
 
 **Solution**:
 ```bash
-npm install --save-dev checkly
+npm install --save-dev checkly@10.10.0
 ```
 
 ### "Duplicate logical ID"
@@ -613,7 +615,7 @@ npm install --save-dev checkly
 2. Verify check isn't part of a group with different settings
 3. Use `--verbose` flag to see resolved configuration:
    ```bash
-   npx checkly test --verbose
+   checkly test --verbose
    ```
 
 ## Existing-group test scheduling

@@ -111,6 +111,8 @@ tools/build-package.sh   # requires a clean, committed working tree; writes dist
 tools/audit-check.sh     # every check must print PASS
 ```
 
+When the supported Checkly CLI version changes, update `tools/CLI_VERSION` and every `checkly@<version>` in the skill files; `tools/audit-check.sh --only C10` must pass.
+
 `tools/audit-check.sh` encodes the root causes of earlier ClawHub security-audit findings (unpinned CLI invocations, unwarned `--force` examples, missing `allowed-tools`, maintainer files in the package). Do not publish with a failing check.
 
 ### 3a. Publish

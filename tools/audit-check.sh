@@ -48,7 +48,10 @@ c3() { # the only allowed `npx checkly` form is version-pinned
   grep -rnIE 'npx checkly' . | grep -vE "npx checkly@$SEMVER" | sed 's|^\./||'
 }
 
-c4() { grep -rnI '@latest' . | sed 's|^\./||'; }
+c4() { # no floating tags and no unversioned npm installs of the CLI
+  grep -rnI '@latest' . | sed 's|^\./||'
+  grep -rnIE 'npm (install|i|add) (-[^ ]+ )*checkly([^@A-Za-z0-9_-]|$)' . | sed 's|^\./||'
+}
 
 c5() { # every SKILL.md frontmatter declares name, description, allowed-tools
   local f
@@ -155,7 +158,7 @@ run() { # id name function
 run C1  no-maintainer-files            c1
 run C2  version-file-single-line       c2
 run C3  no-unpinned-npx                c3
-run C4  no-latest-tag                  c4
+run C4  no-floating-cli-version             c4
 run C5  frontmatter-declares-tools     c5
 run C6  force-has-warning              c6
 run C7  purchase-example-sandboxed     c7

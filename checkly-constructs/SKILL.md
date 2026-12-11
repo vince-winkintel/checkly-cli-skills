@@ -5,6 +5,8 @@ description: Understand the Checkly constructs system including resource lifecyc
 
 # checkly constructs
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 The Checkly constructs system provides type-safe abstractions for monitoring resources.
 
 ## Validation boundaries

@@ -5,6 +5,8 @@ description: Create health and infrastructure monitors including heartbeat, TCP,
 
 # checkly monitors
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 Health and infrastructure checks without browser code execution.
 
 Retired `me-south-1` (Bahrain) is invalid in monitor locations and inherited defaults. Remove or replace it before validation, testing or deployment.
@@ -269,7 +271,7 @@ The CLI applies these standard client-side ceilings when the authenticated accou
 | SSL | 30 seconds |
 | Traceroute | 30 seconds |
 
-For accounts with extended limits, the CLI skips the fixed ceiling and lets the Checkly API enforce the account-specific limit. Do not assume the entitlement is present: validate with `npx checkly test` against the target account. Older or self-hosted APIs that do not expose account feature flags keep the standard ceilings.
+For accounts with extended limits, the CLI skips the fixed ceiling and lets the Checkly API enforce the account-specific limit. Do not assume the entitlement is present: validate with `checkly test` against the target account. Older or self-hosted APIs that do not expose account feature flags keep the standard ceilings.
 
 Ordering diagnostics depend on the construct, independently of those ceilings:
 
@@ -285,8 +287,8 @@ Thus only `degradedResponseTime: 8000` on `UrlMonitor`, or only `degradedRespons
 ## Validate and deploy
 
 ```bash
-npx checkly test
-npx checkly deploy
+checkly test
+checkly deploy
 ```
 
 `retryStrategy`, `runParallel`, and higher frequencies are plan-gated for uptime monitors. Confirm the account's `UPTIME_CHECKS_*` entitlements before adding them; omit unavailable properties.

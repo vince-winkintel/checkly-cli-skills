@@ -1,13 +1,15 @@
 ---
 name: checkly-deploy
-description: Deploy Checkly checks to production with npx checkly deploy, including force deployment, preview changes, and CI/CD integration strategies. Use when deploying monitoring checks, updating production configuration, or integrating with deployment pipelines. Triggers on checkly deploy, deploy checks, production deployment, CI/CD deployment.
+description: Deploy Checkly checks to production with checkly deploy, including force deployment, preview changes, and CI/CD integration strategies. Use when deploying monitoring checks, updating production configuration, or integrating with deployment pipelines. Triggers on checkly deploy, deploy checks, production deployment, CI/CD deployment.
 ---
 
 # checkly deploy
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+
 Deploy project definitions to Checkly with a reviewed, property-level plan. These commands contact Checkly; `validate` checks configuration but is not a deploy preview.
 
-`npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
+`checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
 
 CLI **10.5.0+** refuses managed alert channels with `Integration not included in your plan` when the account reports their integration as `entitled: false`, including previously deployed channels. This blocks `validate`, `test`, `pw-test`, `deploy` (including `--no-plan`) and normal `import plan` execution (including `--preview`, when the existing local project contains an unentitled managed channel). Slack `connected` and `entitled` are separate: a connected app can still be refused, and a disconnected, unentitled app can report both errors. Email, plain webhook channels and `AlertChannel.fromId()` references are exempt from this entitlement check. An omitted integration or `entitled` field skips it; absence of a diagnostic is not proof that alerts work. Never bypass the gate by changing channel type, reference style or validation behavior. Obtain explicit approval before removing alert channels or changing plans; never automatically upgrade or pay.
 
@@ -29,12 +31,12 @@ Validation can stop planning: a `SlackAppAlertChannel` with destinations require
 Checks and monitors send their default degraded/max limits explicitly, matching existing backend defaults rather than changing unset deployed limits. Review any baseline or payload-format changes in the plan; ICMP and traceroute validation compares explicit values with effective defaults (see `checkly-monitors`).
 
 ```bash
-npx checkly validate
-npx checkly deploy --preview
+checkly validate
+checkly deploy --preview
 # Machine-readable plan (does not deploy)
-npx checkly deploy --dry-run > deploy-plan.json
+checkly deploy --dry-run > deploy-plan.json
 # Apply a reviewed plan using the token returned by the preview
-npx checkly deploy --plan-token <plan-token>
+checkly deploy --plan-token <plan-token>
 ```
 
 These are command examples, not captured terminal output. A preview or dry run uploads neither code bundles nor Playwright snapshots. An ordinary deploy parses, validates and bundles locally, requests a plan, asks for confirmation, then uploads and applies that plan. The plan marks `+` creates, `~` updates, `-` deletes and `=` baseline writes, and shows property and script diffs without revealing secrets.
@@ -89,9 +91,9 @@ If planning is unavailable, ordinary deploys may fall back with a warning. `--pl
 
 ```bash
 # For an authorized pipeline: protect web edits and preserve removed resources/history
-npx checkly deploy --force --fail-on-drift --preserve-resources
+checkly deploy --force --fail-on-drift --preserve-resources
 # Review drift without applying
-npx checkly deploy --preview --fail-on-drift
+checkly deploy --preview --fail-on-drift
 ```
 
 `--fail-on-drift` exits 1 and writes nothing if the deploy would overwrite externally edited or deleted resources. `CHECKLY_FAIL_ON_DRIFT=1` enables it across a pipeline; `--no-fail-on-drift` overrides the environment. It cannot be used with `--no-plan`. `--preview` prints the plan before failing on drift; `--dry-run` ignores this guard and reports changes in JSON. Baseline-only writes have no previous baseline to compare, so produce a warning instead.
@@ -129,7 +131,7 @@ Threshold and minimum-frequency values must be non-negative whole numbers or `au
 
 ```bash
 # Explicitly schedule all eligible checks, including frequent ones, after deployment
-npx checkly deploy --schedule-on-deploy --schedule-on-deploy-scope=all --schedule-on-deploy-min-frequency=0
+checkly deploy --schedule-on-deploy --schedule-on-deploy-scope=all --schedule-on-deploy-min-frequency=0
 ```
 
 ## Authorized CI deployment
@@ -141,7 +143,7 @@ Set `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID` before starting the CLI. Use a su
 ```bash
 # Run only in already authorized automation; preservation does not make updates harmless.
 npm ci
-npx checkly test && npx checkly deploy --force --fail-on-drift --preserve-resources
+checkly test && checkly deploy --force --fail-on-drift --preserve-resources
 ```
 
 ### Minimal GitLab CI example
@@ -158,8 +160,8 @@ deploy-checks:
       when: manual
   script:
     - npm ci
-    - npx checkly test
-    - npx checkly deploy --force --fail-on-drift --preserve-resources
+    - checkly test
+    - checkly deploy --force --fail-on-drift --preserve-resources
 ```
 
 The job inherits the two protected variables. Restrict default-branch and deployment approval permissions, and use the same locked code and account when reviewing the plan and running the approved job.
@@ -175,12 +177,12 @@ An empty test selection fails by default. Do not suppress it in a gate intended 
 Normal deployment deletes resources removed from code and their run history. Use `--preserve-resources` to detach them instead. Review deletions in the plan before authorizing deployment.
 
 ```bash
-npx checkly deploy --preview --preserve-resources
-npx checkly deploy --preserve-resources
+checkly deploy --preview --preserve-resources
+checkly deploy --preserve-resources
 # Decommission a project only when explicitly intended
-npx checkly destroy
+checkly destroy
 # Keep its resources as account-level resources
-npx checkly destroy --preserve-resources
+checkly destroy --preserve-resources
 ```
 
 `destroy` also accepts `--force`, `--config` and `--cancel-in-progress-deployment`. It follows asynchronous progress, waits on concurrent operations and treats an already-missing project as deleted. `validate` is not a preview of deletion. A transient lock while verifying a deployment is retried up to three times. Failure to retrieve a heartbeat ping URL after success produces a warning rather than invalidating the deployment.

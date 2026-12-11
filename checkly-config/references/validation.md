@@ -1,8 +1,8 @@
 # Project validation and alert entitlements
 
-`npx checkly validate` is a visible core command in CLI **10.5.0+**. It reports configuration and construct errors/warnings without running checks or deploying resources; it is not a deployment plan. The command existed earlier, so this is a visibility minimum, not its introduction version.
+`checkly validate` is a visible core command in CLI **10.5.0+**. It reports configuration and construct errors/warnings without running checks or deploying resources; it is not a deployment plan. The command existed earlier, so this is a visibility minimum, not its introduction version.
 
-`npx checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
+`checkly validate` authenticates, reads account/runtime APIs, and loads and executes project/config code. It does not deploy resources or run checks, but it is not isolated, offline, or universally side-effect-free. Review project code and authorize its execution and API access before invoking it.
 
 Use `--config` (`-c`) for an alternate config path. Runtime dependency verification defaults to true (`--verify-runtime-dependencies`, also controlled by `CHECKLY_VERIFY_RUNTIME_DEPENDENCIES`). `--no-verify-runtime-dependencies` skips runtime-supported npm dependency verification; it does not bypass alert integration entitlement validation and must not be used to try to avoid that refusal. Missing check locations produce warnings; fatal diagnostics exit 1.
 
