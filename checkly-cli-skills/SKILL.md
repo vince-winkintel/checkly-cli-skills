@@ -1,7 +1,7 @@
 ---
 name: checkly-cli-skills
 description: Comprehensive Checkly CLI command reference and Monitoring as Code workflows. Use when user mentions Checkly CLI, monitoring as code, synthetic monitoring, API checks, browser checks, Playwright testing, GitHub Check re-runs, gRPC/SSL/traceroute monitors, check deployment, account plans, entitlements, organization usage, credits, spending caps, or checkly commands. Routes to specialized sub-skills for auth, config, checks, monitors, testing, deployment, imports, account plan and usage, constructs, and advanced patterns. Triggers on checkly, GitHub Check Re-run button, repository_dispatch, monitoring as code, synthetic monitoring, checkly cli, checkly.
-allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*)
 metadata:
   {
     "openclaw":
@@ -9,27 +9,9 @@ metadata:
         "emoji": "✓",
         "requires": { "bins": ["node", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
         "primaryEnv": "CHECKLY_API_KEY",
-        "install":
-          [
-            {
-              "id": "npm-create",
-              "kind": "node",
-              "package": "checkly",
-              "bins": ["checkly"],
-              "label": "Create Checkly project (npm)",
-              "command": "npm create checkly@10.10.0",
-            },
-            {
-              "id": "npm-local",
-              "kind": "node",
-              "package": "checkly",
-              "bins": ["checkly"],
-              "label": "Install pinned Checkly CLI in the project (npm)",
-              "command": "npm install --save-dev checkly@10.10.0",
-            },
-          ],
         "notes":
           [
+            "Install the Checkly CLI in the project at an exact version (npm install --save-dev --save-exact checkly@10.10.0); no automatic installer is declared because the supported node installer can only install an unpinned global package.",
             "Requires Node.js 22.13.0 or later, plus a Checkly account and API key (signup at checklyhq.com/signup or via 'checkly login').",
             "Credentials can be set via environment variables (CHECKLY_API_KEY, CHECKLY_ACCOUNT_ID) or stored in platform-specific Checkly CLI configuration via 'checkly login'.",
             "Config stored in checkly.config.ts and auth credentials in system config.",
@@ -47,7 +29,7 @@ The current Checkly CLI requires Node.js 22.13.0 or later. Verify `node --versio
 
 ## CLI invocation
 
-Commands in this skill pack are written as `checkly <command>`. Run them with a version-pinned Checkly CLI: install it in the project with `npm install --save-dev checkly@10.10.0`, commit the lockfile, and invoke it through the package manager (`npx --no-install checkly <command>` or `pnpm exec checkly <command>`). In CI, run `npm ci` and use the same `npx --no-install checkly` form, because the project-local binary is not on `PATH`. Do not run Checkly through a package runner that downloads an unpinned version on demand.
+Commands in this skill pack are written as `checkly <command>`. Run them with a version-pinned Checkly CLI: install it in the project with `npm install --save-dev --save-exact checkly@10.10.0`, commit the lockfile, and invoke it through the package manager (`npx --no-install checkly <command>` or `pnpm exec checkly <command>`). In CI, run `npm ci` and use the same `npx --no-install checkly` form, because the project-local binary is not on `PATH`. Do not run Checkly through a package runner that downloads an unpinned version on demand.
 
 ## Credentials and data handling
 
@@ -65,7 +47,7 @@ When no reporter is configured, CI and agent runs use `ci`, other runs use `list
 
 A global CLI or a version-qualified package-runner invocation such as `npx checkly@10.10.0` delegates to the project's installed CLI. A version mismatch prints which version actually runs. `CHECKLY_NO_DELEGATION=1` opts out; a failed delegation warns and falls back to the invoking CLI. If construct creation reports two installations, align resolution and run the project dependency rather than mixing construct identities.
 
-`init` can initialize an empty directory in CI/agent mode, including creating package.json. Agent output uses `status: "success"` or `status: "error"` with `message`; failures exit 1. `api` preserves binary bytes and JSON string/null responses; `--jq` requires JSON.
+`init` can initialize an empty directory in CI/agent mode, including creating package.json. When it creates `checkly.config.ts` it also rewrites the `checkly` dependency to `latest` and can install Checkly's bundled agent skill into the project, so prefer writing `checkly.config.ts` yourself (see "Installation methods"); if `init` was run, restore the pin with `npm install --save-dev --save-exact checkly@10.10.0`. Agent output uses `status: "success"` or `status: "error"` with `message`; failures exit 1. `api` preserves binary bytes and JSON string/null responses; `--jq` requires JSON.
 
 
 For CLI **10.7.0+** missing alert secret/API key/webhook URL diagnostics, use `checkly-constructs` or `checkly-config`; for external private-location slug generation, nullable resources, formatting, drift diffs and Playwright construct exports, use `checkly-import`. Test/import secret-check exemptions preserve entitlement checks.
@@ -99,8 +81,8 @@ Run `checkly skills` before choosing a live CLI action. It loads the current act
 ## Quick start
 
 ```bash
-# Create new Checkly project
-npm create checkly@10.10.0
+# Install the pinned CLI in the project (see "Installation methods" for a new project)
+npm install --save-dev --save-exact checkly@10.10.0
 
 # Test project checks in the Checkly runtime
 checkly test
@@ -178,9 +160,10 @@ This skill routes to specialized sub-skills by Checkly domain:
 ### New project setup
 
 ```bash
-# Initialize project
-npm create checkly@10.10.0
-cd my-checkly-project
+# Initialize project with a pinned CLI, then add checkly.config.ts (see "Installation methods")
+mkdir my-checkly-project && cd my-checkly-project
+npm init -y
+npm install --save-dev --save-exact checkly@10.10.0
 
 # Authenticate
 checkly login
@@ -427,27 +410,38 @@ This repository is an external multi-skill package for agent clients. Use the bu
 
 ## Installation methods
 
-### New project (recommended)
+### New or existing project (recommended)
 
 ```bash
-npm create checkly@10.10.0
+# New project only: create the directory and package.json
+mkdir my-checkly-project && cd my-checkly-project
+npm init -y
+
+# Install the CLI at an exact version and commit the lockfile
+npm install --save-dev --save-exact checkly@10.10.0
+mkdir -p __checks__
 ```
 
-Creates scaffolded project with:
-- `checkly.config.ts` with sensible defaults
-- Example checks in `__checks__/` directory
-- `package.json` with checkly dependency
-- `.gitignore` configured
+Then create `checkly.config.ts` in the project root:
 
-### Existing project
+```typescript
+// checkly.config.ts
+import { defineConfig } from 'checkly'
 
-```bash
-# Install as dev dependency
-npm install --save-dev checkly@10.10.0
-
-# Create configuration file
-checkly init
+export default defineConfig({
+  projectName: 'My Application Monitoring',
+  logicalId: 'my-app-prod',
+  checks: {
+    frequency: 5,
+    locations: ['us-east-1', 'eu-west-1'],
+    runtimeId: '2025.04',
+    checkMatch: '**/__checks__/**/*.check.{js,ts}',
+    browserChecks: { testMatch: '**/__checks__/**/*.spec.{js,ts}' },
+  },
+})
 ```
+
+The `create-checkly` initializer and `checkly init` are not used here: both write a floating `"checkly": "latest"` dependency into `package.json`, even when the initializer itself is version-pinned.
 
 ### Global installation (not recommended)
 

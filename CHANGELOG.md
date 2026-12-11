@@ -6,6 +6,7 @@ Release notes for this skill set. `VERSION` holds only the current version numbe
   - Pinned Checkly CLI to 10.10.0; commands are written as `checkly <command>`.
   - Added warnings to forced and state-changing examples; declared `allowed-tools`.
   - Package is staged with `tools/build-package.sh`; maintainer files and release notes are no longer published.
+  - Project setup no longer uses the `create-checkly` initializer or `checkly init`, which write a floating `checkly: latest` dependency; removed the OpenClaw install metadata, which could only install an unpinned global CLI.
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 

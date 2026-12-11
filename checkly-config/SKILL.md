@@ -1,12 +1,12 @@
 ---
 name: checkly-config
 description: Configure Checkly CLI projects with checkly.config.ts including project settings, check defaults, file discovery patterns, runtime configuration, and Playwright integration. Use when setting up new projects, configuring check discovery, setting global defaults, validating projects, diagnosing alert integration entitlement refusals, or troubleshooting project structure. Triggers on checkly.config, configuration, project setup, check discovery, defaults, checkly validate, project validation, alert entitlements, Integration not included in your plan.
-allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*)
 ---
 
 # checkly config
 
-Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+Commands are written as `checkly <command>`. Install the pinned CLI in the project with `npm install --save-dev --save-exact checkly@10.10.0`, then run each command as `npx --no-install checkly <command>`; the project-local binary is not on `PATH`, and this form never downloads a different version.
 
 Configure Checkly CLI projects with `checkly.config.ts`.
 
@@ -480,11 +480,15 @@ export default defineConfig({
 
 ### Initial project setup
 
-1. **Create project with scaffolding:**
+1. **Create the project with a pinned CLI:**
    ```bash
-   npm create checkly@10.10.0
-   cd my-checkly-project
+   mkdir my-checkly-project && cd my-checkly-project
+   npm init -y
+   npm install --save-dev --save-exact checkly@10.10.0
+   mkdir -p __checks__
    ```
+
+   The `create-checkly` initializer and `checkly init` are not used here: both write a floating `"checkly": "latest"` dependency into `package.json`, even when the initializer itself is version-pinned.
 
 2. **Edit checkly.config.ts:**
    ```typescript
@@ -595,7 +599,7 @@ Enable auto-discovery for Playwright specs:
 
 **Solution**:
 ```bash
-npm install --save-dev checkly@10.10.0
+npm install --save-dev --save-exact checkly@10.10.0
 ```
 
 ### "Duplicate logical ID"

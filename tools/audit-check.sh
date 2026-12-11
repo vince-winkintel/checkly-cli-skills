@@ -54,6 +54,10 @@ c4() { # no floating tags and no unversioned npm installs of the CLI
   grep -rnI '@latest' . | sed 's|^\./||'
   grep -rnIE '(npm (install|i|add|create|init)|yarn (add|create)|pnpm (add|create)|bun (add|create)) (-[^ ]+ )*checkly([^A-Za-z0-9_-]|$)' . |
     grep -vE "checkly@$SEMVER([^0-9A-Za-z.+-]|\$)" | sed 's|^\./||'
+  # create-checkly scaffolds a floating "checkly": "latest" dependency even when the initializer is pinned
+  # ...and so does `checkly init` when it creates the config, so examples must not run it
+  grep -rnIE '^[ \t]*(npx --no-install )?checkly init( |$)' . | sed 's|^\./||'
+  grep -rnIE '(npm|yarn|pnpm|bun) (create|init) checkly|(npx|pnpm dlx|yarn dlx|bunx)( -[^ ]+)* create-checkly' . | sed 's|^\./||'
 }
 
 c5() { # every SKILL.md frontmatter declares name, description, allowed-tools
@@ -171,7 +175,7 @@ c16() { # allowed-tools pre-approves read-only commands only, never a whole bina
   local f
   for f in $(skill_files); do
     grep -nE '^allowed-tools: .*Bash\((checkly|npx|npm|node|sh|bash)(:[^)]*)?\)' "$f" | sed "s|^|$f:|"
-    grep -nE '^allowed-tools: .*(deploy [^-]|deploy\)|deploy:|destroy|delete|update|commit|cancel|login|logout|spending-cap|trigger|checks run)' "$f" | sed "s|^|$f:|"
+    grep -nE '^allowed-tools: .*(checkly skills|checkly deploy|checkly test|checkly validate|destroy|delete|update|commit|cancel|login|logout|spending-cap|trigger|checks run)' "$f" | sed "s|^|$f:|"
   done
 }
 
@@ -179,7 +183,22 @@ c17() { # mechanical-replacement leftovers that read as nonsense
   grep -rnIE 'Use `checkly` instead|use with npx' . | sed 's|^\./||'
 }
 
-KNOWN=",C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,"
+c18() { # no agent-executed install recipe may resolve to an unpinned or global CLI
+  awk -v f=checkly-cli-skills/SKILL.md '
+    NR > 1 && /^---$/ { exit }
+    /"command":/ { print f ":" NR ": install entries must not rely on \"command\" (ignored by the node installer): " $0 }
+    /"package": "checkly"/ { print f ":" NR ": unpinned package: " $0 }' checkly-cli-skills/SKILL.md
+}
+
+c19() { # each skill is installable on its own, so each must say how to run its commands
+  local f
+  for f in $(skill_files); do
+    grep -q 'npx --no-install checkly' "$f" || echo "$f: lacks the npx --no-install checkly invocation"
+    grep -q "checkly@$CLI_VERSION" "$f" || echo "$f: lacks the pinned install (checkly@$CLI_VERSION)"
+  done
+}
+
+KNOWN=",C18,C19,C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,"
 if [ -n "$ONLY" ]; then
   for id in $(echo "$ONLY" | tr ',' ' '); do
     if [ "${KNOWN#*,$id,}" = "$KNOWN" ]; then echo "error: unknown check id: $id" >&2; exit 2; fi
@@ -217,5 +236,7 @@ run C14 ci-examples-use-local-cli      c14
 run C15 requires-match-local-install   c15
 run C16 allowed-tools-read-only        c16
 run C17 no-replacement-leftovers       c17
+run C18 no-unpinned-install-metadata   c18
+run C19 skills-self-contained          c19
 
 exit $FAILED

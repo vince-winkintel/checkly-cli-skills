@@ -1,12 +1,12 @@
 ---
 name: checkly-usage
 description: Inspect Checkly account plans, entitlements, feature limits, plan limits, private-location entitlements, contract credits, self-service USD usage, projections, and overage spending caps. Use when selecting usage filters, interpreting machine output, or reviewing an explicitly authorized spending-cap set or removal. Triggers on checkly account plan, checkly account usage, checkly account spending-cap, usage terms, usage summary, usage series, per-period consumption, private-location availability, spending cap.
-allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*)
 ---
 
 # Checkly account plan, usage and spending cap
 
-Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+Commands are written as `checkly <command>`. Install the pinned CLI in the project with `npm install --save-dev --save-exact checkly@10.10.0`, then run each command as `npx --no-install checkly <command>`; the project-local binary is not on `PATH`, and this form never downloads a different version.
 
 Use `account plan` for account entitlements and limits. Use `account usage` for contract or self-service terms, measured consumption and projections. Use `account spending-cap` to inspect overage limits; changes require the authorization workflow below. Confirm the effective account with `checkly whoami --output json` before interpreting results. Usage requires a current user/service credential with `usage:read` permission; legacy account keys are not accepted.
 

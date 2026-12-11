@@ -1,6 +1,6 @@
 # Common Issues and Solutions
 
-Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install. CI examples call the project-local CLI as `npx --no-install checkly`.
+Commands are written as `checkly <command>`. Install the pinned CLI in the project with `npm install --save-dev --save-exact checkly@10.10.0`, then run each command as `npx --no-install checkly <command>`; the project-local binary is not on `PATH`, and this form never downloads a different version.
 
 ## Authentication
 

@@ -1,12 +1,12 @@
 ---
 name: checkly-auth
 description: Manage Checkly CLI authentication including login/logout, current user and service API keys, legacy-key migration, auth status, and account switching. Use when setting up Checkly CLI for the first time or troubleshooting credentials. Triggers on checkly login, checkly logout, authentication, user API key, service API key, legacy account API key, account ID, credentials.
-allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*)
 ---
 
 # checkly auth
 
-Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install.
+Commands are written as `checkly <command>`. Install the pinned CLI in the project with `npm install --save-dev --save-exact checkly@10.10.0`, then run each command as `npx --no-install checkly <command>`; the project-local binary is not on `PATH`, and this form never downloads a different version.
 
 Manage Checkly CLI authentication.
 
@@ -103,9 +103,9 @@ Environment variables take precedence over saved `checkly login` credentials. `c
 
    Inspect the effective account and its source; use `--output json` for scripts.
 
-4. **Initialize project**:
+4. **Set up the project** (pinned CLI plus `checkly.config.ts`; see `checkly-config`):
    ```bash
-   npm create checkly@10.10.0
+   npm install --save-dev --save-exact checkly@10.10.0
    ```
 
 ### Switching accounts
@@ -293,5 +293,5 @@ checkly whoami
 - See `checkly-usage` for account plan/entitlement checks and organization usage access requirements
 
 **Project setup:**
-- New project: Use `npm create checkly@10.10.0` (includes auth setup)
+- New project: Install the pinned CLI with `npm install --save-dev --save-exact checkly@10.10.0`, add `checkly.config.ts`, then authenticate
 - Existing project: Install `checkly` package and authenticate
