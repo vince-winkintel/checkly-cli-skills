@@ -1,8 +1,14 @@
-1.0.28
+1.0.29
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
+
+- checkly-cli v10.9.0–v10.10.0
+  - Reconciled the preserved 10.9.0 candidate with all 58 cumulative changed paths and four release PRs against official source fa9a7426efad40b94bafc6c5ecb262cf6d2ae419, baseline 615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d; supplied verification covers all 1865 blobs and official npm 10.10.0 agrees with the GitHub tag.
+  - Retained 10.9.0 maintenance visibility, omission resets, reminders, constraints, drift normalization and native CPU repository-tooling guidance; CLI runtime dependencies, Node floor and parser pin remain unchanged.
+  - Added 10.10.0 deprecated v2 page references/import, auxiliary page version/name handling and guarded reference write-back, including grouped visibility links and missing blocks. Reconciled authored, table and troubleshooting guidance with separate local-source and remote-deployment consent.
+  - Documentation-only source-backed summaries; historical help/provenance and earlier minima retained. No upstream code execution, new binary capture, installs, credentials or live mutations. External offline evidence records limits; inherited security issues remain unresolved. Parent owns ledger, staging, commit, push, PR, full exact-candidate gates and fresh read-only review.
 
 - checkly-cli v10.8.0–v10.8.1
   - Reviewed the cumulative 38-path delta and all ten release PRs against official source 615054d3a8b91f594ea2f4b1e53ddcd3313b4e9d, baseline 67cb1d226c63279986551aa82ddb1324ea37aaf2; supplied verification covers 1857 blobs.
