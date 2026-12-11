@@ -21,8 +21,8 @@ Settings other than linked pages/services/components take effect when `enabled: 
 ```typescript
 import { MaintenanceWindow, StatusPageV3, StatusPageV3Component } from 'checkly/constructs'
 
-const page = StatusPageV3.fromId('existing-v3-page-id')
-const component = StatusPageV3Component.fromId('existing-component-id')
+const page = StatusPageV3.fromId('11111111-1111-4111-8111-111111111111')
+const component = StatusPageV3Component.fromId('22222222-2222-4222-8222-222222222222')
 new MaintenanceWindow('database-upgrade', {
   name: 'Database upgrade',
   tags: ['database'],
@@ -42,7 +42,7 @@ new MaintenanceWindow('database-upgrade', {
 })
 ```
 
-Replace the example IDs with approved existing resources; references do not adopt or create them. Pages accept project `StatusPageV3` constructs or `StatusPageV3.fromId()`, services accept `StatusPageService` or its `fromId()`, and components accept `StatusPageV3Component` or its `fromId()`. CLI **10.10.0+** also accepts deprecated v2 `StatusPage` constructs or `StatusPage.fromId()` UUID references in `statusPages`. v2 pages use `services` or `affectAllServices`; `componentConfigs` remain v3-only. Mixed v2/v3 page lists are supported. A v2 reference does not adopt the page and still emits a deprecation warning; plan any v3 migration separately. The backend checks referenced page versions and service/component membership that local validation cannot establish.
+Replace the example IDs with approved existing resources; references do not adopt or create them. Every `fromId()` value in `statusPageVisibility` must be the referenced resource's UUID, not a name or slug. Pages accept project `StatusPageV3` constructs or `StatusPageV3.fromId()`, services accept `StatusPageService` or its `fromId()`, and components accept `StatusPageV3Component` or its `fromId()`. CLI **10.10.0+** also accepts deprecated v2 `StatusPage` constructs or `StatusPage.fromId()` UUID references in `statusPages`. v2 pages use `services` or `affectAllServices`; `componentConfigs` remain v3-only. Mixed v2/v3 page lists are supported. A v2 reference does not adopt the page and still emits a deprecation warning; plan any v3 migration separately. The backend checks referenced page versions and service/component membership that local validation cannot establish.
 
 - `severity`: `MINOR`, `MEDIUM`, `MAJOR` or `CRITICAL`.
 - Component `status`: `OPERATIONAL`, `UNDER_MAINTENANCE`, `DEGRADED_PERFORMANCE`, `PARTIAL_OUTAGE` or `MAJOR_OUTAGE`.
@@ -62,8 +62,8 @@ new MaintenanceWindow('legacy-database-upgrade', {
   endsAt: new Date('2027-02-15T04:00:00Z'),
   statusPageVisibility: {
     enabled: true,
-    statusPages: [StatusPage.fromId('00000000-0000-0000-0000-000000000000')],
-    services: [StatusPageService.fromId('00000000-0000-0000-0000-000000000001')],
+    statusPages: [StatusPage.fromId('11111111-1111-4111-8111-111111111111')],
+    services: [StatusPageService.fromId('22222222-2222-4222-8222-222222222222')],
   },
 })
 ```
@@ -76,6 +76,6 @@ Import generates this block from v3 visibility payloads (and v2 in CLI **10.10.0
 
 CLI **10.9.0** refused reported v2 links; **10.10.0+** generates them using the correct page class. Import requests auxiliary `status-page` entries with string ID/name and version 2 or 3, using the page name as a comment for `fromId()`. Generated/project page declarations determine their generation; legacy `statusPageVersions` does not. Without known generation, import/diff rendering falls back to v3, so inspect uncertain links instead of relabeling v2 IDs. Linked pages affecting nothing and v2 component configs are refused. Inspect failures; migration, unlinking or scope changes require separate authorization. Public codegen writes no files or account state.
 
-CLI **10.9.0** writes only safe scalar/reminder leaves in an existing visibility block. CLI **10.10.0+** also writes page/service/component references and `affectAllServices` together, and can insert a missing literal block. It refuses unsafe references, unknown linked-page generation, invalid affected scope and separately reported local link conflicts; a missing block removed locally is not silently restored. Safe unrelated settings may still be written. Null scalar removals remain manual; empty reminder/reference lists can be written. Review every skip and local diff. See [reference write-back](../../checkly-deploy/references/reference-writeback.md) for exact scope, reference resolution and consent. Accepting source edits stops without deployment; any later deploy needs its own reviewed approval.
+CLI **10.9.0** writes only safe scalar/reminder leaves in an existing visibility block. CLI **10.10.0+** also writes page/service/component references and `affectAllServices` together, and can insert a missing literal block. It refuses unsafe references, unknown linked-page generation, invalid affected scope and separately reported local link conflicts; a missing block removed locally is not silently restored. Safe unrelated settings may still be written. Null scalar removals remain manual; empty reminder/reference lists can be written. Review every skip and local diff. See `checkly-deploy`, `references/reference-writeback.md`, for full scope and reference resolution. Authorize the account/project read and local files to edit; errors may leave partial local writes. Accepting source edits stops without deployment; any later deploy needs its own reviewed approval.
 
 Sources: [construct and synthesis](https://github.com/checkly/checkly-cli/blob/fa9a7426efad40b94bafc6c5ecb262cf6d2ae419/packages/cli/src/constructs/maintenance-window.ts), [reminder conversion](https://github.com/checkly/checkly-cli/blob/fa9a7426efad40b94bafc6c5ecb262cf6d2ae419/packages/cli/src/constructs/internal/maintenance-window-reminders.ts), [generation](https://github.com/checkly/checkly-cli/blob/fa9a7426efad40b94bafc6c5ecb262cf6d2ae419/packages/cli/src/constructs/maintenance-window-codegen.ts), [write-back planner](https://github.com/checkly/checkly-cli/blob/fa9a7426efad40b94bafc6c5ecb262cf6d2ae419/packages/cli/src/services/write-back/plan.ts), [write-back cases](https://github.com/checkly/checkly-cli/blob/fa9a7426efad40b94bafc6c5ecb262cf6d2ae419/packages/cli/src/services/write-back/__tests__/plan.spec.ts). Source-backed summary only; no binary execution or new help capture.
