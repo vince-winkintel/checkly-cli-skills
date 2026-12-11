@@ -4,3 +4,7 @@ PROJECT_SUMMARY.md export-ignore
 .DS_Store export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+PUBLISHING.md export-ignore
+CHANGELOG.md export-ignore
+tools export-ignore
+docs export-ignore
