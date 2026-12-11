@@ -7,6 +7,8 @@ description: Import existing Checkly resources into Monitoring as Code with the 
 
 Import existing Checkly resources into code through an explicit plan → apply → commit lifecycle.
 
+CLI **10.9.0+** generates maintenance `statusPageVisibility` for v3 pages, including affected resources and reminders. CLI **10.10.0+** also generates deprecated v2 page links using `StatusPage` variables or `StatusPage.fromId()`; v2 component configs and linked pages affecting nothing are refused. Omission in deployed code hides and unlinks visibility, so review generated defaults and references before adoption. See [codegen details](references/codegen.md#maintenance-visibility-and-drift) for page-generation metadata, reference normalization and write-back limits.
+
 ## Safety model
 
 The stages have different effects:

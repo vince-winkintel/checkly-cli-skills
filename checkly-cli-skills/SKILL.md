@@ -68,6 +68,8 @@ For existing-group test scheduling failures (`checkRunJobs[0].group.name is requ
 
 For maintenance description ownership (omission clears stored text) and legacy `triggerIncident` deprecation/v3 automation, use `checkly-constructs` and `checkly-deploy`; for import preview reporting, use `checkly-import`; for unfinished result rendering, use `checkly-test`. For native-parser `Illegal instruction` / exit 132 on non-BMI2 x86-64 GNU/Linux, read [runtime contracts](references/runtime-contracts.md#native-parser-compatibility). These contracts require CLI **10.8.0+**, except the parser correction requires **10.8.1+**.
 
+For CLI **10.9.0+** maintenance `statusPageVisibility`, v3 page/component links and reminders, use `checkly-constructs`; for import/codegen and drift rendering use `checkly-import`; for local write-back and deployment resets use `checkly-deploy`. Omitting visibility hides and unlinks it on the next deploy. CLI **10.10.0+** adds deprecated v2 maintenance-page links and guarded reference write-back; see the same skills for exact scope. Earlier feature minima and the Node 22.13.0 host floor remain unchanged.
+
 ## Choose CLI or MCP first
 
 This skill pack drives `npx checkly` in a shell. Use the CLI for authoring, testing, importing, and deploying Monitoring as Code. Checkly MCP covers only a subset of live-account work: check status/results, test sessions, root-cause analysis, triggering deployed checks, and incidents.
