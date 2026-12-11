@@ -86,7 +86,7 @@ The [`references/`](./references) directory contains:
 
 - **Checkly Account**: Sign up at [checklyhq.com/signup](https://www.checklyhq.com/signup)
 - **Node.js**: Version 22.13.0 or higher
-- **Checkly CLI**: Installed via `npm create checkly@10.10.0` or `npm install -g checkly@10.10.0`
+- **Checkly CLI**: Installed via `npm create checkly@10.10.0` or `npm install --save-dev checkly@10.10.0`
 
 ## Install Checkly CLI
 
@@ -94,11 +94,11 @@ The [`references/`](./references) directory contains:
 # Create new project (recommended)
 npm create checkly@10.10.0
 
-# Or install globally
-npm install -g checkly@10.10.0
+# Or add the pinned CLI to an existing project
+npm install --save-dev checkly@10.10.0
 
-# Or use with npx (no installation)
-checkly --help
+# Run the project-local CLI without downloading anything
+npx --no-install checkly --help
 ```
 
 ## Example Workflow

@@ -2,6 +2,11 @@
 
 Release notes for this skill set. `VERSION` holds only the current version number.
 
+- 1.0.30 — ClawHub audit remediation (#40)
+  - Pinned Checkly CLI to 10.10.0; commands are written as `checkly <command>`.
+  - Added warnings to forced and state-changing examples; declared `allowed-tools`.
+  - Package is staged with `tools/build-package.sh`; maintainer files and release notes are no longer published.
+
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
