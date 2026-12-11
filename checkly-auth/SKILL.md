@@ -123,6 +123,9 @@ If you have multiple Checkly accounts:
    ```
 
 3. **If you need a fresh browser login, clear saved local-session credentials first**:
+
+   **Warning:** `logout --force` removes the saved local-session credentials without a confirmation prompt.
+
    ```bash
    checkly logout --force
    checkly login
@@ -163,12 +166,14 @@ For automated pipelines (GitHub Actions, GitLab CI, etc.):
        CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
      run: checkly test
    
-   - name: Deploy checks
+   - name: Verify authentication
      env:
        CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
        CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
-     run: checkly deploy --force
+     run: checkly whoami
    ```
+
+   To deploy from CI, follow `checkly-deploy`.
 
 ## Troubleshooting
 

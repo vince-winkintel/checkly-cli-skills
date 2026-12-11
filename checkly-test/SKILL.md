@@ -357,7 +357,7 @@ checkly deploy
 
 ```bash
 # Run full test suite before deploy
-checkly test && checkly deploy --force
+checkly test && checkly deploy
 ```
 
 ### Debugging failures

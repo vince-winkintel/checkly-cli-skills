@@ -156,11 +156,14 @@ npx playwright test __checks__/new-feature.spec.ts
 # 2. Checkly runtime validation
 checkly test __checks__/new-feature.spec.ts
 
-# 3. Deploy to production
-checkly deploy --force
+# 3. Preview, then deploy and confirm the plan
+checkly deploy --preview
+checkly deploy
 ```
 
 ### CI/CD Integration
+
+**Warning:** `checkly deploy --force` changes hosted monitoring without a confirmation prompt and deletes resources removed from code. Use it only in CI on a protected branch, review `checkly deploy --preview` output in the pull request, and add `--preserve-resources` to keep removed resources.
 
 ```yaml
 # Test on all branches, deploy only on main

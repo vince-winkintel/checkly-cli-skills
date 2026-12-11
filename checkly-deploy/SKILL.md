@@ -90,6 +90,8 @@ If planning is unavailable, ordinary deploys may fall back with a warning. `--pl
 
 ## Drift protection and writing web changes into code
 
+**Warning:** `checkly deploy --force` changes hosted monitoring without a confirmation prompt. Use it only in an already authorized pipeline.
+
 ```bash
 # For an authorized pipeline: protect web edits and preserve removed resources/history
 checkly deploy --force --fail-on-drift --preserve-resources
@@ -139,7 +141,7 @@ checkly deploy --schedule-on-deploy --schedule-on-deploy-scope=all --schedule-on
 
 Set `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID` before starting the CLI. Use a supported Node.js runtime **22.13.0 or later**, install the locked project dependencies, run the intended tests, and apply only after they pass.
 
-`--force` skips confirmation, including approval of deletions in the plan; `--fail-on-drift` protects web edits, not resources removed from code. The examples below use `--preserve-resources` to detach removed resources and keep their history. Review the plan and intentionally authorize the pipeline's creates, updates, resets and detachments. If deletion is intended, review a preview without preservation and pin its `--plan-token` when applying that exact approved plan; do not rely on drift protection as a deletion guard.
+**Warning:** `--force` skips confirmation, including approval of deletions in the plan; `--fail-on-drift` protects web edits, not resources removed from code. The examples below use `--preserve-resources` to detach removed resources and keep their history. Review the plan and intentionally authorize the pipeline's creates, updates, resets and detachments. If deletion is intended, review a preview without preservation and pin its `--plan-token` when applying that exact approved plan; do not rely on drift protection as a deletion guard.
 
 ```bash
 # Run only in already authorized automation; preservation does not make updates harmless.
@@ -150,6 +152,8 @@ checkly test && checkly deploy --force --fail-on-drift --preserve-resources
 ### Minimal GitLab CI example
 
 Store `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID` as masked/protected GitLab CI/CD variables, scoped to the intended account/environment; never put their values in YAML. The manual default-branch job is an approval gate for the reviewed changes, not permission for an agent to start it. The Node image is above the CLI's minimum runtime floor. Use a deployment-stage job in the project's existing stage list.
+
+**Warning:** this job deploys with `--force`, which skips confirmation; keep it manual and restricted to the protected default branch.
 
 ```yaml
 deploy-checks:
@@ -176,6 +180,8 @@ An empty test selection fails by default. Do not suppress it in a gate intended 
 ## Removing resources and projects
 
 Normal deployment deletes resources removed from code and their run history. Use `--preserve-resources` to detach them instead. Review deletions in the plan before authorizing deployment.
+
+**Warning:** `checkly destroy` removes every resource in the project from the Checkly account. Run it only on an explicit request to decommission the project.
 
 ```bash
 checkly deploy --preview --preserve-resources

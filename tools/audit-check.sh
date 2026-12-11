@@ -139,7 +139,7 @@ c12() { # relative Markdown links resolve
   done
 }
 
-c13() { grep -n -- '--force' checkly-auth/SKILL.md | sed 's|^|checkly-auth/SKILL.md:|'; }
+c13() { grep -n -- 'deploy --force' checkly-auth/SKILL.md | sed 's|^|checkly-auth/SKILL.md:|'; }
 
 FAILED=0
 run() { # id name function

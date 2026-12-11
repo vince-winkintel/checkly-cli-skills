@@ -126,6 +126,8 @@ new ApiCheck('authenticated-api-check', {
 
 ### API check with request body
 
+**Warning:** a check that sends `POST`, `PUT`, `PATCH` or `DELETE` changes data in the target application on every scheduled run. Point it at a test tenant or an endpoint built for synthetic traffic, and clean up what it creates.
+
 ```typescript
 new ApiCheck('create-user-api', {
   name: 'Create User API',
@@ -261,6 +263,7 @@ import { test, expect } from '@playwright/test'
 // Note: TEST_EMAIL and TEST_PASSWORD are user-defined environment variables
 // for YOUR specific checks - NOT required by Checkly CLI itself.
 // Set them in your local .env or CI/CD secrets as needed for your app.
+// Use a dedicated test account, never a real user's credentials.
 
 test('user can login', async ({ page }) => {
   // Navigate to login page
@@ -283,13 +286,15 @@ test('user can login', async ({ page }) => {
 
 ### E-commerce flow check
 
+**Warning:** this check submits an order on every scheduled run. Point it only at a sandbox or test-mode storefront with a test payment method; never run it against live checkout.
+
 ```typescript
 // __checks__/checkout.spec.ts
 import { test, expect } from '@playwright/test'
 
 test('complete purchase flow', async ({ page }) => {
   // Browse products
-  await page.goto('https://shop.example.com')
+  await page.goto('https://shop-staging.example.com')
   await page.click('text=Shop Now')
   
   // Add to cart
@@ -300,7 +305,7 @@ test('complete purchase flow', async ({ page }) => {
   await page.click('a[href="/cart"]')
   await page.click('text=Proceed to Checkout')
   
-  // Fill shipping info (use test card)
+  // Fill payment info (sandbox test card only)
   await page.fill('input[name="cardNumber"]', '4242424242424242')
   await page.fill('input[name="expiry"]', '12/25')
   await page.fill('input[name="cvc"]', '123')
@@ -620,6 +625,8 @@ checkly checks get <check-id> --error-group <error-group-id>
 Use `--include-attempts` with `--result` when retry strategy details matter; the output surfaces individual retry-attempt detail for a selected result.
 
 ### Delete a deployed check
+
+**Warning:** `checks delete --force` permanently deletes the deployed check without a confirmation prompt. Run the `--dry-run` form first and get explicit approval for the exact check ID.
 
 ```bash
 checkly checks delete <check-id> --dry-run

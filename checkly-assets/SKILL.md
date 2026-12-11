@@ -62,6 +62,8 @@ checkly assets download --result-id <result-id> --asset "*.har" --dir ./checkly-
 
 Overwrite/skip behavior:
 
+**Warning:** `--force` overwrites existing local files in the target directory.
+
 ```bash
 checkly assets download --result-id <result-id> --dir ./checkly-assets --skip-existing
 checkly assets download --result-id <result-id> --dir ./checkly-assets --force

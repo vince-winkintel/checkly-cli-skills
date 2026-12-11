@@ -108,6 +108,8 @@ Present `changes` to the user and run `confirmCommand` verbatim only after expli
 
 When the CLI auto-resolves a single plan, it pins that plan into the confirmation command, for example:
 
+**Warning:** `--force` skips confirmation and finalizes the import in the Checkly account. Run it only as an approved `confirmCommand`.
+
 ```text
 checkly import commit --plan-id="<resolved-id>" --force
 ```

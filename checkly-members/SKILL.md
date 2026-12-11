@@ -25,9 +25,8 @@ checkly members --role read_only --status active
 # Preview a role change before executing it
 checkly members update alice@example.com --email --role read_run --dry-run
 
-# Remove a member after previewing the action
+# Preview removing a member (see "Deleting members" before executing)
 checkly members delete user_123 --id --dry-run
-checkly members delete user_123 --id --force
 ```
 
 ## Command reference
@@ -53,6 +52,8 @@ checkly members [-s <value>] [--type <value>] [--role <value>] [--status <value>
 
 Use `members update` for role changes. Prefer `--dry-run` first and use `--email` or `--id` to remove ambiguity.
 
+**Warning:** `--force` skips confirmation and changes account access immediately. Run the `--dry-run` form first and get explicit approval for the exact member and role.
+
 ```bash
 # Preview a role change
 checkly members update alice@example.com --email --role read_write --dry-run
@@ -73,6 +74,8 @@ Owners are account-critical; verify current access with `checkly members --role 
 ## Deleting members
 
 Deleting members changes account access. Always list and dry-run first; do not use `--force` until the target identity is confirmed.
+
+**Warning:** `--force` skips confirmation and changes account access immediately. Run the `--dry-run` form first and get explicit approval for the exact member and role.
 
 ```bash
 # Find the member
