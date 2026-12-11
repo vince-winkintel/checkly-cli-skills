@@ -16,6 +16,6 @@ echo "✅ Project created successfully!" >&2
 echo "" >&2
 echo "Next steps:" >&2
 echo "  cd $PROJECT_NAME" >&2
-echo "  checkly login" >&2
-echo "  checkly test" >&2
-echo "  checkly deploy" >&2
+echo "  npx --no-install checkly login" >&2
+echo "  npx --no-install checkly test" >&2
+echo "  npx --no-install checkly deploy" >&2

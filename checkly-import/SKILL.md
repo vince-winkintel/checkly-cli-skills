@@ -1,7 +1,7 @@
 ---
 name: checkly-import
 description: Import existing Checkly resources into Monitoring as Code with the plan, apply, commit, and cancel lifecycle. Use when migrating UI-managed checks to code, generating Checkly resource code, safely reserving imported resources, or completing an import after merge. Triggers on import checks, migrate to code, import plan, import apply, import commit, import cancel, checkly import.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 ---
 
 # checkly import

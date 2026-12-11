@@ -1,7 +1,7 @@
 ---
 name: checkly-groups
 description: Organize checks with CheckGroups for shared configuration, settings inheritance, and logical organization. Use when managing multiple related checks, setting group-level defaults, or organizing monitoring by service/team. Triggers on check group, organize checks, shared configuration, group settings.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 ---
 
 # checkly groups

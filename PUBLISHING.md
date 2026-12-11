@@ -17,7 +17,7 @@ metadata:
     "openclaw":
       {
         "emoji": "✓",
-        "requires": { "bins": ["checkly", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
+        "requires": { "bins": ["node", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
         "primaryEnv": "CHECKLY_API_KEY",
         ...
       },
@@ -96,7 +96,7 @@ export CHECKLY_API_KEY=your_test_key
 export CHECKLY_ACCOUNT_ID=your_test_account
 
 # Verify binaries are available
-which checkly
+npx --no-install checkly --version
 which npx
 
 # Test sub-skill invocation (if applicable)
@@ -138,7 +138,7 @@ clawhub search checkly-cli-skills
 ```
 
 **Check the output shows:**
-- ✅ Required binaries: `checkly`, `npx`
+- ✅ Required binaries: `node`, `npx`
 - ✅ Required env vars: `CHECKLY_API_KEY`, `CHECKLY_ACCOUNT_ID`
 - ✅ NO mention of `API_TOKEN`, `TEST_EMAIL`, `TEST_PASSWORD` as required
 

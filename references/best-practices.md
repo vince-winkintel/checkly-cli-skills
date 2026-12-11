@@ -1,5 +1,7 @@
 # Checkly CLI Best Practices
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install. CI examples call the project-local CLI as `npx --no-install checkly`.
+
 ## Project Organization
 
 ### Directory Structure
@@ -171,13 +173,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - run: checkly test
+      - run: npx --no-install checkly test
   
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main'
     steps:
-      - run: checkly deploy --force
+      - run: npx --no-install checkly deploy --force --preserve-resources
 ```
 
 ## Version Control

@@ -44,13 +44,16 @@ c2() { # VERSION is exactly one semver line
   head -n 1 VERSION | grep -qE "^$SEMVER\$" || echo "VERSION:1: not a semver: $(head -n 1 VERSION)"
 }
 
-c3() { # the only allowed `npx checkly` form is version-pinned
-  grep -rnIE 'npx checkly' . | grep -vE "npx checkly@$SEMVER" | sed 's|^\./||'
+c3() { # package runners may only fetch an exact version; `npx --no-install` never fetches
+  grep -rnIE '(npx|pnpm dlx|yarn dlx|bunx)( -[^ ]+)* checkly' . |
+    grep -vE "(npx|pnpm dlx|yarn dlx|bunx)( -[^ ]+)* checkly@$SEMVER([^0-9A-Za-z.+-]|\$)" |
+    grep -vE 'npx --no-install checkly([^@]|$)' | sed 's|^\./||'
 }
 
 c4() { # no floating tags and no unversioned npm installs of the CLI
   grep -rnI '@latest' . | sed 's|^\./||'
-  grep -rnIE 'npm (install|i|add) (-[^ ]+ )*checkly([^@A-Za-z0-9_-]|$)' . | sed 's|^\./||'
+  grep -rnIE '(npm (install|i|add|create|init)|yarn (add|create)|pnpm (add|create)|bun (add|create)) (-[^ ]+ )*checkly([^A-Za-z0-9_-]|$)' . |
+    grep -vE "checkly@$SEMVER([^0-9A-Za-z.+-]|\$)" | sed 's|^\./||'
 }
 
 c5() { # every SKILL.md frontmatter declares name, description, allowed-tools
@@ -77,8 +80,8 @@ c6() { # a fenced --force example needs "Warning:" in the 15 lines before it
   for f in $(md_files); do
     awk -v f="$f" '
       { line[NR] = $0 }
-      /^[ \t]*```/ { fence = !fence; next }
-      fence && /--force/ && !/\[--force\]/ {
+      /^[ \t]*(```|~~~)/ { fence = !fence; next }
+      fence && (/--force/ || /checkly .* -f( |$)/) && !/\[--force\]/ {
         ok = 0
         for (i = NR - 15; i < NR; i++) if (i > 0 && line[i] ~ /Warning:/) ok = 1
         if (!ok) print f ":" NR ": " $0
@@ -116,12 +119,12 @@ c10() { # every pinned checkly@<semver> equals tools/CLI_VERSION
   echo "$hits" | grep -v ":checkly@$(echo "$CLI_VERSION" | sed 's/\./\\./g')\$"
 }
 
-c11() { # scripts must call the CLI as `npx --no-install checkly`
+c11() { # scripts must call (and tell users to call) the CLI as `npx --no-install checkly`
   local f
   for f in scripts/*.sh; do
     [ -f "$f" ] || continue
     grep -nE '(^|[^A-Za-z0-9_./@-])checkly( |$)' "$f" |
-      grep -vE '^[0-9]+:[ \t]*(#|echo )' |
+      grep -vE '^[0-9]+:[ \t]*#' |
       grep -v 'npx --no-install checkly' | sed "s|^|$f:|"
   done
 }
@@ -140,6 +143,48 @@ c12() { # relative Markdown links resolve
 }
 
 c13() { grep -n -- 'deploy --force' checkly-auth/SKILL.md | sed 's|^|checkly-auth/SKILL.md:|'; }
+
+c14() { # CI YAML and blocks that run `npm ci` have no checkly on PATH: use npx --no-install
+  local f
+  for f in $(md_files); do
+    awk -v f="$f" '
+      function flush(   i, t) {
+        if (ci) for (i = 1; i <= n; i++) {
+          t = blk[i]; gsub(/npx --no-install checkly/, "", t)
+          if (t !~ /^[ \t]*#/ && t ~ /(^|[^A-Za-z0-9_.\/@-])checkly [a-z]/) print f ":" ln[i] ": " blk[i]
+        }
+        n = 0; ci = 0
+      }
+      /^[ \t]*(```|~~~)/ {
+        if (fence) { flush(); fence = 0 } else { fence = 1; if ($0 ~ /ya?ml/) ci = 1 }
+        next
+      }
+      fence { n++; blk[n] = $0; ln[n] = NR; if ($0 ~ /npm ci/) ci = 1 }' "$f"
+  done
+}
+
+c15() { # required bins must be satisfiable by the recommended project-local install
+  grep -n '"requires":' checkly-cli-skills/SKILL.md | grep '"checkly"' | sed 's|^|checkly-cli-skills/SKILL.md:|'
+}
+
+c16() { # allowed-tools pre-approves read-only commands only, never a whole binary
+  local f
+  for f in $(skill_files); do
+    grep -nE '^allowed-tools: .*Bash\((checkly|npx|npm|node|sh|bash)(:[^)]*)?\)' "$f" | sed "s|^|$f:|"
+    grep -nE '^allowed-tools: .*(deploy [^-]|deploy\)|deploy:|destroy|delete|update|commit|cancel|login|logout|spending-cap|trigger|checks run)' "$f" | sed "s|^|$f:|"
+  done
+}
+
+c17() { # mechanical-replacement leftovers that read as nonsense
+  grep -rnIE 'Use `checkly` instead|use with npx' . | sed 's|^\./||'
+}
+
+KNOWN=",C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,"
+if [ -n "$ONLY" ]; then
+  for id in $(echo "$ONLY" | tr ',' ' '); do
+    if [ "${KNOWN#*,$id,}" = "$KNOWN" ]; then echo "error: unknown check id: $id" >&2; exit 2; fi
+  done
+fi
 
 FAILED=0
 run() { # id name function
@@ -168,5 +213,9 @@ run C10 cli-version-consistent         c10
 run C11 scripts-use-local-cli          c11
 run C12 relative-links-resolve         c12
 run C13 auth-skill-does-not-deploy     c13
+run C14 ci-examples-use-local-cli      c14
+run C15 requires-match-local-install   c15
+run C16 allowed-tools-read-only        c16
+run C17 no-replacement-leftovers       c17
 
 exit $FAILED

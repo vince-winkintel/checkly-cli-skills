@@ -1,7 +1,7 @@
 ---
 name: checkly-auth
 description: Manage Checkly CLI authentication including login/logout, current user and service API keys, legacy-key migration, auth status, and account switching. Use when setting up Checkly CLI for the first time or troubleshooting credentials. Triggers on checkly login, checkly logout, authentication, user API key, service API key, legacy account API key, account ID, credentials.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 ---
 
 # checkly auth
@@ -164,13 +164,13 @@ For automated pipelines (GitHub Actions, GitLab CI, etc.):
      env:
        CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
        CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
-     run: checkly test
+     run: npx --no-install checkly test
    
    - name: Verify authentication
      env:
        CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
        CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
-     run: checkly whoami
+     run: npx --no-install checkly whoami
    ```
 
    To deploy from CI, follow `checkly-deploy`.

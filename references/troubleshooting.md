@@ -1,5 +1,7 @@
 # Common Issues and Solutions
 
+Commands are written as `checkly <command>`; see "CLI invocation" in `checkly-cli-skills` for the required version-pinned install. CI examples call the project-local CLI as `npx --no-install checkly`.
+
 ## Authentication
 
 ### "Could not find Checkly credentials"

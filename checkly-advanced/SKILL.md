@@ -1,7 +1,7 @@
 ---
 name: checkly-advanced
 description: Advanced Checkly CLI features including retry strategies, reporters, GitHub Check re-runs, environment variables, bundling, and custom patterns. Use when implementing complex retry logic, customizing test output, configuring opt-in GitHub Check re-run integration, managing secrets, or troubleshooting advanced scenarios. Triggers on retry strategy, reporter, GitHub Check re-run, Re-run button, repository_dispatch, environment variables, bundling, advanced configuration.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 ---
 
 # checkly advanced

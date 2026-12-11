@@ -1,13 +1,13 @@
 ---
 name: checkly-cli-skills
 description: Comprehensive Checkly CLI command reference and Monitoring as Code workflows. Use when user mentions Checkly CLI, monitoring as code, synthetic monitoring, API checks, browser checks, Playwright testing, GitHub Check re-runs, gRPC/SSL/traceroute monitors, check deployment, account plans, entitlements, organization usage, credits, spending caps, or checkly commands. Routes to specialized sub-skills for auth, config, checks, monitors, testing, deployment, imports, account plan and usage, constructs, and advanced patterns. Triggers on checkly, GitHub Check Re-run button, repository_dispatch, monitoring as code, synthetic monitoring, checkly cli, checkly.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 metadata:
   {
     "openclaw":
       {
         "emoji": "✓",
-        "requires": { "bins": ["checkly", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
+        "requires": { "bins": ["node", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
         "primaryEnv": "CHECKLY_API_KEY",
         "install":
           [
@@ -47,7 +47,7 @@ The current Checkly CLI requires Node.js 22.13.0 or later. Verify `node --versio
 
 ## CLI invocation
 
-Commands in this skill pack are written as `checkly <command>`. Run them with a version-pinned Checkly CLI: install it in the project with `npm install --save-dev checkly@10.10.0`, commit the lockfile, and invoke it through the package manager (`npx --no-install checkly <command>` or `pnpm exec checkly <command>`), or install the same version globally. Do not run Checkly through a package runner that downloads an unpinned version on demand.
+Commands in this skill pack are written as `checkly <command>`. Run them with a version-pinned Checkly CLI: install it in the project with `npm install --save-dev checkly@10.10.0`, commit the lockfile, and invoke it through the package manager (`npx --no-install checkly <command>` or `pnpm exec checkly <command>`). In CI, run `npm ci` and use the same `npx --no-install checkly` form, because the project-local binary is not on `PATH`. Do not run Checkly through a package runner that downloads an unpinned version on demand.
 
 ## Credentials and data handling
 
@@ -63,7 +63,7 @@ Deploy plans by default and schedules no immediate checks unless `--schedule-on-
 
 When no reporter is configured, CI and agent runs use `ci`, other runs use `list`. Jenkins, TeamCity and AWS CodeBuild are detected; `CI=false`, `0`, `no` or `off` disables CI mode even on GitHub/GitLab hosts. Login/logout/switch/create-checkly prompt only when stdin and stderr are terminals: piping stdout preserves prompts, redirecting stderr disables them.
 
-A global CLI, `pnpm dlx checkly`, or version-qualified `npx checkly@10.10.0` delegates to the project's installed CLI. A version mismatch prints which version actually runs. `CHECKLY_NO_DELEGATION=1` opts out; a failed delegation warns and falls back to the invoking CLI. If construct creation reports two installations, align resolution and run the project dependency rather than mixing construct identities.
+A global CLI or a version-qualified package-runner invocation such as `npx checkly@10.10.0` delegates to the project's installed CLI. A version mismatch prints which version actually runs. `CHECKLY_NO_DELEGATION=1` opts out; a failed delegation warns and falls back to the invoking CLI. If construct creation reports two installations, align resolution and run the project dependency rather than mixing construct identities.
 
 `init` can initialize an empty directory in CI/agent mode, including creating package.json. Agent output uses `status: "success"` or `status: "error"` with `message`; failures exit 1. `api` preserves binary bytes and JSON string/null responses; `--jq` requires JSON.
 
@@ -456,7 +456,7 @@ npm install -g checkly@10.10.0
 checkly test
 ```
 
-**Note**: Use `checkly` instead for project-specific CLI version.
+**Note**: Prefer the project-local install and run it with `npx --no-install checkly <command>`, so each project uses its own pinned CLI version.
 
 ## Related Skills
 

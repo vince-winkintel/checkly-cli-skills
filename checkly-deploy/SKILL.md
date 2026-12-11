@@ -1,7 +1,7 @@
 ---
 name: checkly-deploy
 description: Deploy Checkly checks to production with checkly deploy, including force deployment, preview changes, and CI/CD integration strategies. Use when deploying monitoring checks, updating production configuration, or integrating with deployment pipelines. Triggers on checkly deploy, deploy checks, production deployment, CI/CD deployment.
-allowed-tools: Read Bash(checkly:*) Bash(npx:*) Bash(npm:*)
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly skills:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*) Bash(checkly deploy --preview:*)
 ---
 
 # checkly deploy
@@ -146,7 +146,7 @@ Set `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID` before starting the CLI. Use a su
 ```bash
 # Run only in already authorized automation; preservation does not make updates harmless.
 npm ci
-checkly test && checkly deploy --force --fail-on-drift --preserve-resources
+npx --no-install checkly test && npx --no-install checkly deploy --force --fail-on-drift --preserve-resources
 ```
 
 ### Minimal GitLab CI example
@@ -165,8 +165,8 @@ deploy-checks:
       when: manual
   script:
     - npm ci
-    - checkly test
-    - checkly deploy --force --fail-on-drift --preserve-resources
+    - npx --no-install checkly test
+    - npx --no-install checkly deploy --force --fail-on-drift --preserve-resources
 ```
 
 The job inherits the two protected variables. Restrict default-branch and deployment approval permissions, and use the same locked code and account when reviewing the plan and running the approved job.
@@ -181,7 +181,7 @@ An empty test selection fails by default. Do not suppress it in a gate intended 
 
 Normal deployment deletes resources removed from code and their run history. Use `--preserve-resources` to detach them instead. Review deletions in the plan before authorizing deployment.
 
-**Warning:** `checkly destroy` removes every resource in the project from the Checkly account. Run it only on an explicit request to decommission the project.
+**Warning:** `checkly destroy` deletes the project and, unless `--preserve-resources` is given, every resource in it. Run it only on an explicit request to decommission the project.
 
 ```bash
 checkly deploy --preview --preserve-resources
