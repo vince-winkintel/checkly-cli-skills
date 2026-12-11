@@ -128,14 +128,7 @@ playwrightChecks: [
 
 ## Private package registries
 
-For Playwright Check Suites, Checkly automatically bundles `.npmrc` from the workspace root and each workspace-member package root. Do not add those files to `include`. pnpm 11 credentials from the global `auth.ini` are also available to CLI-side package downloads. Keep credentials as environment-variable references, never plaintext:
-
-```ini
-@company:registry=https://registry.example.com/
-//registry.example.com/:_authToken=${NPM_TOKEN}
-```
-
-Runner-side installs resolve the reference from Checkly environment variables. CLI-side work such as embedded-package downloads and lockfile pruning applies `npm_config_*` variables first, followed by `.npmrc` files in per-key precedence: project, workspace root, then pnpm's global `auth.ini` before the user `.npmrc` for pnpm lockfiles—or the user `.npmrc` before `auth.ini` for other lockfiles. These sources are read on the machine running `checkly deploy` or `checkly test`, so provide referenced variables through local or CI secrets too. Bun or Yarn credentials stored only in `bunfig.toml` or `.yarnrc.yml` are not used for these CLI-side downloads; duplicate registry/auth settings in `.npmrc` or `npm_config_*` variables.
+The Checkly CLI resolves private registry settings for Playwright Check Suites on its own; do not add registry config files to `include`. Keep registry credentials as environment-variable references. See [private registries](references/private-registries.md).
 
 ### Automatic lockfile pruning
 
@@ -163,7 +156,7 @@ bundle: {
 
 Entries resolve against the workspace-root lockfile. A name embeds every selected version; `name@version` pins one version. A pin suits a package the lockfile holds only in that version: use the example's `@vendor/legacy-client@2.1.0` only after checking that condition, not as a default for a multi-version dependency. `*` stays within a package-name segment, while `**` crosses `/` and can select scoped and unscoped names. A `!` entry subtracts from selections made before it, so order matters. A positive entry that contributes no embeddable package fails validation unless later exclusions deliberately remove its whole selection; unmatched exclusions are no-ops, and a final empty selection warns.
 
-When a pin or version-specific `!` exclusion leaves other versions of the same embedded package in the shipped lockfile, `checkly test`, `checkly pw-test`, and `checkly deploy` warn on stderr during bundle finalization, naming the package, embedded versions, and missing versions. `checkly validate` does not run this comparison, and an empty bundle returns before the warning; a clean validation or absent warning alone is not proof of full version coverage. Checkly runners serve that package's registry metadata from the bundle alone, so installs that resolve metadata, such as npm's, can fail with `ETARGET` for an unembedded version. Embed **every version the shipped lockfile uses**: selecting by package name without a version pin or individual-version exclusion is simplest, but explicitly listing each required version also covers the set. A single-version pin remains appropriate when the lockfile uses only that version. This is a warning, not a validation failure or a guarantee that every package manager will fail: direct-tarball lockfile installs can still succeed. When lockfile pruning succeeds, the comparison uses the pruned lockfile, so versions needed only by omitted workspace members do not warn.
+When a pin or version-specific `!` exclusion leaves other versions of the same embedded package in the shipped lockfile, `checkly test`, `checkly pw-test`, and `checkly deploy` report the mismatch on stderr during bundle finalization, naming the package, embedded versions, and missing versions. `checkly validate` does not run this comparison, and an empty bundle returns before the warning; a clean validation or absent report alone is not proof of full version coverage. Checkly runners serve that package's registry metadata from the bundle alone, so installs that resolve metadata, such as npm's, can fail with `ETARGET` for an unembedded version. Embed **every version the shipped lockfile uses**: selecting by package name without a version pin or individual-version exclusion is simplest, but explicitly listing each required version also covers the set. A single-version pin remains appropriate when the lockfile uses only that version. This is a warning, not a validation failure or a guarantee that every package manager will fail: direct-tarball lockfile installs can still succeed. When lockfile pruning succeeds, the comparison uses the pruned lockfile, so versions needed only by omitted workspace members do not warn.
 
 The CLI verifies tarballs against lockfile integrity, or registry metadata for Yarn Berry. For embedded packages resolved from a Yarn Berry lockfile, every deploy needs registry access—even with a warm cache—to fetch package metadata before cache lookup. List every unreachable private dependency, including transitive ones; selecting a package does not automatically embed its private dependencies. Workspace, git, file, URL, and unverifiable entries must remain available through normal bundling or runner registry access. Pruned-out lockfile packages are not embedded because the runner will not install them.
 
@@ -221,7 +214,7 @@ Rules are first-match-wins and must end with the exact `**` catch-all. Upstreams
 
 ## Dependency cache invalidation
 
-Checkly keys installed dependencies from the workspace's dependency inputs—the lockfile plus every workspace member's `package.json` and `.npmrc`, whether or not that member is in the bundle—plus the bundle's own install inputs, including registry configuration and the resolved embedded/pruned package sets. The key can therefore change without a file edit when a different set of workspace members lands in the bundle. If those inputs are unchanged but a deployed or scheduled Playwright Check Suite needs a persistent reinstall, change `runner.cache.install.version` in `checkly.config.ts`:
+Checkly keys installed dependencies from the workspace's dependency inputs—the lockfile plus every workspace member's `package.json` and registry configuration, whether or not that member is in the bundle—plus the bundle's own install inputs, including registry configuration and the resolved embedded/pruned package sets. The key can therefore change without a file edit when a different set of workspace members lands in the bundle. If those inputs are unchanged but a deployed or scheduled Playwright Check Suite needs a persistent reinstall, change `runner.cache.install.version` in `checkly.config.ts`:
 
 ```typescript
 export default defineConfig({
