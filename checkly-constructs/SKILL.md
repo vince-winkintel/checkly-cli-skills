@@ -1,9 +1,12 @@
 ---
 name: checkly-constructs
 description: Understand the Checkly constructs system including resource lifecycle, logical IDs, configuration inheritance, and the Session/Project abstraction. Use when debugging construct issues, understanding resource management, or working with advanced patterns. Triggers on constructs, logical ID, resource management, project structure, Rootly alert channels, maintenance windows, repeatCron, statusPageVisibility, maintenance reminders.
+allowed-tools: Read Bash(checkly whoami:*) Bash(checkly checks list:*) Bash(checkly checks get:*) Bash(checkly account plan:*) Bash(checkly account usage:*)
 ---
 
 # checkly constructs
+
+Commands are written as `checkly <command>`. Install the pinned CLI in the project with `npm install --save-dev --save-exact checkly@10.10.0`, then run each command as `npx --no-install checkly <command>`; the project-local binary is not on `PATH`, and this form never downloads a different version.
 
 The Checkly constructs system provides type-safe abstractions for monitoring resources.
 

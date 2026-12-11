@@ -21,7 +21,7 @@ npx skills add vince-winkintel/checkly-cli-skills
 - **[checkly-usage](./checkly-usage)** - Account plans, contract/self-service usage and projections, grouped series, and authorized spending-cap changes
 
 ### Core Workflows
-- **[checkly-test](./checkly-test)** - Local testing with `npx checkly test`
+- **[checkly-test](./checkly-test)** - Local testing with `checkly test`
 - **[checkly-deploy](./checkly-deploy)** - Deployment to Checkly cloud
 - **[checkly-import](./checkly-import)** - Import existing checks from UI to code
 
@@ -86,30 +86,29 @@ The [`references/`](./references) directory contains:
 
 - **Checkly Account**: Sign up at [checklyhq.com/signup](https://www.checklyhq.com/signup)
 - **Node.js**: Version 22.13.0 or higher
-- **Checkly CLI**: Installed via `npm create checkly@latest` or `npm install -g checkly`
+- **Checkly CLI**: Installed in the project at an exact version with `npm install --save-dev --save-exact checkly@10.10.0`
 
 ## Install Checkly CLI
 
 ```bash
-# Create new project (recommended)
-npm create checkly@latest
+# Add the pinned CLI to the project
+npm install --save-dev --save-exact checkly@10.10.0
 
-# Or install globally
-npm install -g checkly
-
-# Or use with npx (no installation)
-npx checkly --help
+# Run the project-local CLI without downloading anything
+npx --no-install checkly --help
 ```
 
 ## Example Workflow
 
 ```bash
 # 1. Create project
-npm create checkly@latest my-monitoring
-cd my-monitoring
+mkdir my-monitoring && cd my-monitoring
+npm init -y
+npm install --save-dev --save-exact checkly@10.10.0
+# then add checkly.config.ts (see checkly-config)
 
 # 2. Authenticate
-npx checkly login
+checkly login
 
 # 3. Create checks (see templates/)
 cat > __checks__/api.check.ts << 'EOF'
@@ -129,25 +128,25 @@ new ApiCheck('api-status', {
 EOF
 
 # 4. Test locally
-npx checkly test
+checkly test
 
 # 5. Deploy to production
-npx checkly deploy
+checkly deploy
 ```
 
 ## Investigating deployed failures
 
 ```bash
 # List failing checks
-npx checkly checks list --status failing
+checkly checks list --status failing
 
 # Inspect the deployed check and recent runs
-npx checkly checks get <check-id>
-npx checkly checks get <check-id> --output json
+checkly checks get <check-id>
+checkly checks get <check-id> --output json
 
 # Drill into a specific result or error group
-npx checkly checks get <check-id> --result <result-id>
-npx checkly checks get <check-id> --error-group <error-group-id>
+checkly checks get <check-id> --result <result-id>
+checkly checks get <check-id> --error-group <error-group-id>
 ```
 
 When Checkly exposes `errorGroups`, `rootCause`, or `RCA` in `checks get` output, reuse that Rocky AI analysis before proposing extra debugging steps.
@@ -158,8 +157,8 @@ For alerting investigations, prefer read-only JSON/API evidence over table outpu
 
 ```bash
 # Trigger selected deployed checks using their configured locations and alerts
-npx checkly checks run --check-id <check-id>
-npx checkly checks run --tags production,api --output json
+checkly checks run --check-id <check-id>
+checkly checks run --tags production,api --output json
 ```
 
 Unlike `checkly test`, `checks run` creates live sessions for deployed checks and can trigger configured alerts. It has no dry-run or confirmation prompt, always requires an explicitly confirmed `--check-id` or `--tags` selector, and running without one targets every activated deployed check. See `checkly-checks` for tag matching, detach, timeout, cache, output, and exit-status behavior.

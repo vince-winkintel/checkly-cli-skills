@@ -17,7 +17,7 @@ metadata:
     "openclaw":
       {
         "emoji": "✓",
-        "requires": { "bins": ["checkly", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
+        "requires": { "bins": ["node", "npx"], "env": ["CHECKLY_API_KEY", "CHECKLY_ACCOUNT_ID"] },
         "primaryEnv": "CHECKLY_API_KEY",
         ...
       },
@@ -96,21 +96,38 @@ export CHECKLY_API_KEY=your_test_key
 export CHECKLY_ACCOUNT_ID=your_test_account
 
 # Verify binaries are available
-which checkly
+npx --no-install checkly --version
 which npx
 
 # Test sub-skill invocation (if applicable)
 ```
 
-### 3. Publish
+### 3. Stage and Check the Package
+
+Publish from a staged copy, never from the repository root. The staged copy contains only tracked files and honors the `export-ignore` entries in `.gitattributes`, so maintainer documents, tooling and local scratch directories cannot ship.
 
 ```bash
-clawhub publish . \
+tools/build-package.sh   # requires a clean, committed working tree; writes dist/checkly-cli-skills/
+tools/audit-check.sh     # every check must print PASS
+```
+
+When the supported Checkly CLI version changes, update `tools/CLI_VERSION` and every `checkly@<version>` in the skill files; `tools/audit-check.sh --only C10` must pass.
+
+`tools/audit-check.sh` encodes the root causes of earlier ClawHub security-audit findings (unpinned CLI invocations, unwarned `--force` examples, missing `allowed-tools`, maintainer files in the package). Do not publish with a failing check.
+
+### 3a. Publish
+
+```bash
+clawhub publish dist/checkly-cli-skills \
   --slug checkly-cli-skills \
   --name "Checkly CLI Skills" \
   --version "$(head -n 1 VERSION)" \
   --changelog "Refresh Checkly CLI contracts and validated examples"
 ```
+
+### 3b. Verify the Published File List
+
+Confirm the published package contains no `PUBLISHING.md`, `PROJECT_SUMMARY.md`, `README.md`, `CHANGELOG.md`, `tools/`, `docs/` or `.claude/`. It should contain only `VERSION`, the `checkly-*` skill directories, `references/`, `scripts/` and `templates/`.
 
 ### 4. Verify Published Metadata
 
@@ -121,7 +138,7 @@ clawhub search checkly-cli-skills
 ```
 
 **Check the output shows:**
-- ✅ Required binaries: `checkly`, `npx`
+- ✅ Required binaries: `node`, `npx`
 - ✅ Required env vars: `CHECKLY_API_KEY`, `CHECKLY_ACCOUNT_ID`
 - ✅ NO mention of `API_TOKEN`, `TEST_EMAIL`, `TEST_PASSWORD` as required
 
@@ -136,6 +153,10 @@ clawhub install checkly-cli-skills --version "$(head -n 1 VERSION)"
 ```
 
 Verify ClawHub warns about missing binaries/env vars if they're not available.
+
+### 6. Review the Security Audit
+
+Open the ClawHub security audit for the new version and record the verdict and finding count on the tracking issue. Compare against the previous version; file follow-ups for any new finding category.
 
 ## Common Issues
 
@@ -163,7 +184,7 @@ head -40 checkly-cli-skills/SKILL.md | grep -A 30 "metadata:" | python3 -m json.
 
 ## Package layout and version
 
-`VERSION` is the release-version source. This is a multi-skill repository: keep each nested `checkly-*/SKILL.md`, including `checkly-cli-skills/SKILL.md`. Do not create a root `SKILL.md`. Existing `.gitattributes` controls export exclusions; there is no npm package or build workflow in this repository. Upstream CLI release history belongs only in `VERSION`.
+`VERSION` is the release-version source. This is a multi-skill repository: keep each nested `checkly-*/SKILL.md`, including `checkly-cli-skills/SKILL.md`. Do not create a root `SKILL.md`. `.gitattributes` `export-ignore` entries control what `tools/build-package.sh` stages; there is no npm package in this repository. `VERSION` is a single line. Skill and upstream CLI release history belongs only in `CHANGELOG.md`, which is not published.
 
 ## References
 
